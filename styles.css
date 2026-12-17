@@ -368,3 +368,10 @@ code.inline, code { font-family: var(--mono); font-size: .88em; background: var(
 .film-card figcaption { margin-top: 8px; }
 .quotecn { font-family: Georgia, "Batang", "Noto Serif CJK SC", serif; }
 .pill-gold { display:inline-block; padding: 5px 16px; border-radius: 999px; background:#e4b552; color:#1a1408; font-weight:650; font-family: system-ui, sans-serif; }
+
+/* --- recreated motion piece --- */
+.motion-box { display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; margin:26px 0 8px; }
+.motion-box video { width:250px; max-width:100%; height:auto; border:1px solid var(--rule); border-radius:5px; background:#0e0d0a; flex:none; }
+.motion-copy { flex:1 1 280px; min-width:0; }
+.motion-copy h3 { margin-top:0; }
+.motion-copy a { color: var(--accent); }

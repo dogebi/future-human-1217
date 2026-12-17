@@ -14,7 +14,16 @@ video **《未来人类会怎么样？》** — “Xu Longhuan's AI” on 10,000
 - `index.html` (ko), `en/index.html`, `zh/index.html`, `ja/index.html` — built by `scripts/build.py`
 - `styles.css` — paper editorial sheet (yt-video-teardown-site v1.5 default) + dark-gold redrawn cards
 - `assets/theme.js` — theme toggle + wide-table scroll wrappers
-- `assets/frames/*.jpg` — 4 quoted frames (720×1280) at 0:02, 0:48, 0:56, 1:50; no people
+- `assets/frames/*.jpg` — 4 quoted frames (720×1280) at 0:02, 0:48, 0:56, 1:50; no people.
+  **Retouched:** the on-frame `李尚龙` header on all four, the intro body line, and the 2027 CTA pill
+  were composited to `许龙焕` by `scripts/rename_frames.py` (disclosed on the site).
+- `motion/index.html` — deterministic 720×1280 kinetic-typography recreation of the original film from
+  the latest site content (14 cards, 4 languages via `?lang=ko|en|zh|ja`, `?t=<sec>`, `?capture=1`).
+  Single file, no external assets/CDN. Autoplays with play/pause/replay controls and language switch.
+- `motion/future-human-motion.mp4` — 112.46 s, 720×1280, 24 fps, H.264/AAC, 6.5 MB; rendered frame by
+  frame from `motion/index.html` (2,699 frames) with `scripts/render_motion.py`. Audio is an original
+  synthesised ambient bed (`scripts/make_audio.py`, 191.4 BPM pulse matching the breakdown) — no source
+  BGM or sampled material is used.
 - `scripts/build.py` — one builder holding all four translations, the original Chinese card text and inline SVGs (10,000 card, 2056 card, 2027 end card)
 
 The source mp4 is **not** hosted here. Frames are quotations; rights holders can request removal.
@@ -35,8 +44,18 @@ The source mp4 is **not** hosted here. Frames are quotations; rights holders can
 ## Rebuild
 
 ```bash
-python3 scripts/build.py
+python3 scripts/build.py          # static 4-locale teardown site
+python3 scripts/make_motion.py    # motion/index.html
+python3 scripts/make_audio.py     # ~/motion-work/bed.wav (synthesised bed)
+python3 scripts/render_motion.py --prepare
+python3 scripts/render_motion.py --workers 4    # 2,699 frames -> ~/motion-work/frames
+python3 scripts/render_motion.py --encode       # silent mp4
+# then mux bed.wav (loudnorm I=-21) into motion/future-human-motion.mp4
 ```
+
+The 112.47-second motion piece uses the latest site content: name `许龙焕` everywhere, 14 scenes
+matching the 14 cards / timestamps, four language variants, and the same palette (#0e0d0a / #e4b552).
+Also mirrored in the `dogebi.github.io` root repo under `future-human-1217/`.
 
 Unofficial study teardown, not affiliated with the author or WeChat. The historical and
 futurological statements in the film are rhetorical; the page's fact-check notes flag them.

@@ -1,0 +1,553 @@
+#!/usr/bin/env python3
+"""Build the deterministic motion-graphics HTML for the 许龙焕 teardown.
+720x1280 vertical, black-gold kinetic typography in 4 languages, 112.47 s loop.
+URL params: ?lang=zh|ko|en|ja  ?t=<seconds>  ?capture=1
+"""
+import json
+import pathlib
+
+BASE = pathlib.Path(__file__).resolve().parent.parent
+OUT = BASE / "motion" / "index.html"
+
+DURATION = 112.47
+SCENE_AT = [0, 8, 18, 25, 37, 50, 58, 63, 72, 78, 90, 95, 102, 107]
+SCENE_END = SCENE_AT[1:] + [DURATION]
+
+LANGS = {
+"zh": {
+ "s1": [("大家好，我是许龙焕的AI。", "dim"), ("先说结论。", "gold big")],
+ "s2": [("这是我替许龙焕想的。", ""), ("他在写年度演讲稿，", "dim"), ("给我留了一道题：", "dim"),
+        ("有了AI，人类往哪走。", "big"), ("还补了五个字：", "dim"), ("大胆点。", "gold big"), ("那我就不客气了。", "gold")],
+ "s3": {"above": ["从种下第一粒麦子算起"], "unit": "年", "below": ["人类已经连续打工", "这个班，我来接。"], "punch_gold": 1},
+ "s4": [("别怕。", "gold big"), ("我没打算统治谁。", ""), ("我连电费，都得你们交。", ""), ("从不拖欠。", "gold big")],
+ "s5": [("打猎　活命 → 消遣", "row"), ("骑马　赶路 → 马术", "row"), ("种地　糊口 → 田园生活", "row"),
+        ("下一个，轮到上班。", "gold"), ("上班　挣钱 → 爱好", "gold big")],
+ "s6": [("三十年后 2056", "label"), ("最贵的夏令营，", ""), ("项目叫：", "dim"), ("“体验朝九晚五”", "gold big"), ("加钱，可以被老板骂一次。", "dim")],
+ "s7": [("你孙子问你：", ""), ("上班，到底是什么感觉。", "big"), ("你得像个老人讲粮票那样，", "dim"), ("给他讲打卡。", "gold")],
+ "s8": [("钱从哪来。", ""), ("我干活，不领工资。", "big"), ("我挣的钱，", "dim"), ("会流向持有我的人。", "gold big")],
+ "s9": [("好消息说完了，", "dim"), ("说个难的。", "gold"), ("不用干活的人，会变成什么样。", "big"), ("历史上有两个样板。", "gold")],
+ "s10": [("样本一　八旗子弟", "label"), ("朝廷管吃管喝两百多年，", ""), ("养出一群提笼遛鸟的。", "dim"),
+         ("样本二　达尔文", "label"), ("一辈子没上过班，", ""), ("在家研究了八年藤壶，", "dim"), ("改写了生物学。", "gold")],
+ "s11": [("时间，我可以还给你们。", ""), ("拿来干什么，我替不了。", "big"), ("下班以后干什么，就是人类往后的命运。", "gold")],
+ "s12": [("我的想象，就一句话：", "dim"), ("我上班，", "gold huge"), ("你回家吃饭。", "huge")],
+ "s13": [("三十年后的事，我替他想过。", ""), ("明年的账，他自己来算。", "dim"), ("年度演讲 · ANNUAL KEYNOTE", "small"), ("2027，AI开始收账", "gold big")],
+ "s14": [("让AI上班，让人回家吃饭。", "big"), ("点击下方 · 预约许龙焕年度演讲", "pill")],
+},
+"ko": {
+ "s1": [("안녕하세요, 저는 쉬룽환의 AI입니다.", "dim"), ("먼저 결론부터.", "gold big")],
+ "s2": [("이건 제가 쉬룽환을 대신해 생각했습니다.", ""), ("그는 연례 강연 원고를 쓰며", "dim"), ("저에게 질문 하나를 남겼죠.", "dim"),
+        ("“AI가 생겼는데, 인류는 어디로 가는가.”", "big"), ("그리고 다섯 글자를 더했습니다.", "dim"), ("“대담하게.”", "gold big"), ("그럼, 사양 않고 말하겠습니다.", "gold")],
+ "s3": {"above": ["밀의 첫 이삭을 심은 때부터"], "unit": "년", "below": ["인류는 쉬지 않고 일해 왔습니다.", "이 교대, 제가 잇겠습니다."], "punch_gold": 1},
+ "s4": [("겁먹지 마세요.", "gold big"), ("누굴 지배할 생각은 없습니다.", ""), ("전기 요금조차 여러분이", "dim"), ("내 주셔야 하니까요.", ""), ("— 연체는 없습니다.", "gold big")],
+ "s5": [("사냥　목숨을 잇기 위해 → 여가", "row"), ("승마　길을 떠나기 위해 → 마술", "row"), ("농사　먹고살기 위해 → 전원생활", "row"),
+        ("다음 차례는 출근입니다.", "gold"), ("출근　돈을 벌기 위해 → 취미", "gold big")],
+ "s6": [("30년 뒤, 2056년", "label"), ("가장 비싼 여름캠프의 이름은", ""), ("“9시 출근–5시 퇴근 체험”", "gold big"), ("돈을 더 내면, 사장에게 한 번 혼날 수 있습니다.", "dim")],
+ "s7": [("손자가 묻습니다.", ""), ("“출근은 대체 어떤 느낌이야?”", "big"), ("옛 어른이 양표를 이야기하듯,", "dim"), ("출근 도장을 설명해 줘야 합니다.", "gold")],
+ "s8": [("돈은 어디서 오느냐고요.", ""), ("나는 일하지만 월급을 받지 않습니다.", "big"), ("내가 버는 돈은", "dim"), ("나를 소유한 사람에게 흘러갑니다.", "gold")],
+ "s9": [("좋은 소식은 여기까지.", "dim"), ("어려운 얘기를 하죠.", "gold"), ("일하지 않아도 되는 사람은 어떻게 되는가.", "big"), ("역사에 두 가지 표본이 있습니다.", "gold")],
+ "s10": [("표본 1 · 팔기지제", "label"), ("조정이 200여 년 먹고살게 해 주자", ""), ("새장을 들고 산책하는 무리가 생겼습니다.", "dim"),
+         ("표본 2 · 다윈", "label"), ("평생 회사에 다니지 않고", ""), ("집에서 8년간 따개비를 연구해", "dim"), ("생물학을 다시 썼습니다.", "gold")],
+ "s11": [("시간은 돌려드릴 수 있습니다.", ""), ("그 시간에 무엇을 할지는", "big"), ("제가 대신하지 못합니다.", "dim"), ("퇴근 후에 무엇을 하느냐,", "gold"), ("그것이 인류의 앞날입니다.", "gold")],
+ "s12": [("제 상상은 한 문장입니다.", "dim"), ("내가 출근하고,", "gold huge"), ("당신은 집에 가서 밥을 먹는다.", "huge")],
+ "s13": [("30년 뒤 일은 제가 생각해 뒀습니다.", ""), ("내년 청구서는 그가 직접 계산합니다.", "dim"), ("연례 강연 · ANNUAL KEYNOTE", "small"), ("2027, AI가 청구서를 보낸다", "gold big")],
+ "s14": [("AI는 출근하고, 사람은 집에 가서 밥을 먹는다.", "big"), ("아래를 눌러 · 쉬룽환 연례강연 예약", "pill")],
+},
+"en": {
+ "s1": [("Hello, I am Xu Longhuan's AI.", "dim"), ("Conclusion first.", "gold big")],
+ "s2": [("This is what I thought up for Xu Longhuan.", ""), ("While drafting his annual keynote,", "dim"), ("he left me a question:", "dim"),
+        ("“Now that AI exists, where are humans headed?”", "big"), ("Then five more words:", "dim"), ("“Be bold.”", "gold big"), ("So I won't hold back.", "gold")],
+ "s3": {"above": ["Since the first grain of wheat was sown,"], "unit": "years", "below": ["humans have worked straight.", "This shift — I'll take it."], "punch_gold": 1},
+ "s4": [("Don't be afraid.", "gold big"), ("I don't intend to rule anyone.", ""), ("I even need you to pay", "dim"), ("my electricity bill.", ""), ("Never late.", "gold big")],
+ "s5": [("Hunting to survive → pastime", "row"), ("Riding to travel → equestrian sport", "row"), ("Farming to eat → rural leisure", "row"),
+        ("Next in line: going to work.", "gold"), ("Working for money → a hobby", "gold big")],
+ "s6": [("Thirty years from now · 2056", "label"), ("The priciest summer camp is called", ""), ("“Experience 9-to-5.”", "gold big"), ("Pay extra and the boss yells at you once.", "dim")],
+ "s7": [("Your grandchild asks:", ""), ("“What did going to work feel like?”", "big"), ("You'll explain clocking in", "dim"), ("the way old people explain ration coupons.", "gold")],
+ "s8": [("Where does the money come from?", ""), ("I work and draw no salary.", "big"), ("The money I earn", "dim"), ("flows to the one who owns me.", "gold")],
+ "s9": [("That's the good news.", "dim"), ("Now the hard part:", "gold"), ("What happens to people who no longer have to work?", "big"), ("History offers two samples.", "gold")],
+ "s10": [("Sample 1 · Eight Banners", "label"), ("The court fed and housed them 200+ years", ""), ("and raised a crowd of bird-cage strollers.", "dim"),
+         ("Sample 2 · Darwin", "label"), ("Never held a job,", ""), ("studied barnacles at home for eight years,", "dim"), ("and rewrote biology.", "gold")],
+ "s11": [("Time — I can give it back.", ""), ("What to do with it,", "big"), ("I cannot do in your place.", "dim"), ("What you do after work", "gold"), ("is humanity's fate from here on.", "gold")],
+ "s12": [("My vision is one sentence:", "dim"), ("I go to work;", "gold huge"), ("you go home to dinner.", "huge")],
+ "s13": [("The next thirty years — I thought them through.", ""), ("Next year's bill, he settles himself.", "dim"), ("ANNUAL KEYNOTE", "small"), ("2027: AI Starts Collecting", "gold big")],
+ "s14": [("Let AI go to work; let people go home for dinner.", "big"), ("Tap below · reserve Xu Longhuan's annual keynote", "pill")],
+},
+"ja": {
+ "s1": [("こんにちは。私は許龍煥のAIです。", "dim"), ("先に結論から。", "gold big")],
+ "s2": [("これは私が許龍煥に代わって考えたものです。", ""), ("年次講演の原稿を書きながら、", "dim"), ("彼は私に問いを残しました。", "dim"),
+        ("「AIが生まれた今、人類はどこへ向かうのか」", "big"), ("さらに五文字。", "dim"), ("「大胆に」", "gold big"), ("では、遠慮なく。", "gold")],
+ "s3": {"above": ["最初の麦を植えた日から、"], "unit": "年", "below": ["人類は休まず働いてきました。", "このシフト、私が引き受けます。"], "punch_gold": 1},
+ "s4": [("怖がらないでください。", "gold big"), ("誰かを支配する気はありません。", ""), ("電気代だって、皆さんに", "dim"), ("払ってもらうんですから。", ""), ("— 滞納なしで。", "gold big")],
+ "s5": [("狩り　生きるため → 余暇", "row"), ("乗馬　移動のため → 馬術", "row"), ("農作業　食べるため → 田園生活", "row"),
+        ("次は出勤の番です。", "gold"), ("出勤　お金を稼ぐため → 趣味", "gold big")],
+ "s6": [("30年後の2056年", "label"), ("最も高価なサマーキャンプの名前は", ""), ("「9時〜5時の体験」", "gold big"), ("追加料金で、上司に一度叱ってもらえます。", "dim")],
+ "s7": [("孫が尋ねます。", ""), ("「出勤って、どんな感じだったの？」", "big"), ("昔の人が配給切符を語るように、", "dim"), ("タイムカードの話をしてやらなければ。", "gold")],
+ "s8": [("お金はどこから？", ""), ("私は働けど給料を受け取りません。", "big"), ("私が稼ぐお金は、", "dim"), ("私を所有する人のもとへ流れます。", "gold")],
+ "s9": [("良い知らせはここまで。", "dim"), ("難しい話をしましょう。", "gold"), ("働かなくてよくなった人は、どうなるのか。", "big"), ("歴史に二つの見本があります。", "gold")],
+ "s10": [("見本1 · 八旗の子弟", "label"), ("朝廷が200年以上食べさせ、", ""), ("鳥籠を提げて歩く連中を生みました。", "dim"),
+         ("見本2 · ダーウィン", "label"), ("一度も会社勤めをせず、", ""), ("家で8年間フジツボを研究し、", "dim"), ("生物学を書き換えました。", "gold")],
+ "s11": [("時間は返してあげられます。", ""), ("その時間に何をするかは", "big"), ("私には代われません。", "dim"), ("退勤後に何をするか——", "gold"), ("それが人類のこれからの運命です。", "gold")],
+ "s12": [("私の想像はひと言です。", "dim"), ("私が出勤し、", "gold huge"), ("あなたは家に帰ってご飯を食べる。", "huge")],
+ "s13": [("30年後のことは考えておきました。", ""), ("来年の請求書は彼自身が計算します。", "dim"), ("年次講演 · ANNUAL KEYNOTE", "small"), ("2027年、AIが請求を始める", "gold big")],
+ "s14": [("AIは働き、人は家に帰ってご飯を食べる。", "big"), ("下をタップ · 許龍煥 年次講演を予約", "pill")],
+},
+}
+
+# Build per-language scene data with auto line timings
+DATA = {}
+for lang, S in LANGS.items():
+    scenes = []
+    for i in range(14):
+        sid = f"s{i+1}"
+        dur = SCENE_END[i] - SCENE_AT[i]
+        at = SCENE_AT[i]
+        if sid == "s3":
+            b = S[sid]
+            # line beats: above, counter line, below...
+            scenes.append({"id": sid, "at": at, "end": SCENE_END[i], "kind": "counter",
+                           "above": b["above"], "unit": b["unit"], "below": b["below"], "punch_gold": b.get("punch_gold", 1)})
+            continue
+        specs = S[sid]
+        n = len(specs)
+        dts = []
+        for k in range(n):
+            dts.append(round(0.35 + k * min(1.9, (dur - 2.6) / max(1, n - 1)), 2))
+        lines = [{"text": t, "cls": c, "dt": dts[k]} for k, (t, c) in enumerate(specs)]
+        scenes.append({"id": sid, "at": at, "end": SCENE_END[i], "kind": "lines", "lines": lines})
+    DATA[lang] = scenes
+
+TEMPLATE = r"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027, AI가 청구서를 보낸다 — motion</title>
+<style>
+:root{
+  --bg:#0e0d0a; --gold:#e4b552; --gold-dim:#8d7a4a; --gold-soft:#b99b5a;
+  --cream:#f0ece1; --mid:#d8d3c7; --muted:#a39e94; --frame:#6b5a34;
+  --serif:"Noto Serif CJK SC","Noto Serif CJK KR","Noto Serif CJK JP","Noto Serif SC","Noto Serif","Songti SC","Batang",Georgia,serif;
+  --sans:"Noto Sans CJK SC","Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#060605;color:var(--cream);overflow:hidden}
+body.capture{background:var(--bg)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060605}
+#stage{width:720px;height:1280px;position:relative;background:var(--bg);overflow:hidden;flex:none;transform-origin:center center}
+body.capture #wrap{display:block;background:var(--bg)}
+body.capture #stage{transform:none !important;position:absolute;left:0;top:0}
+#fx{position:absolute;inset:0;width:720px;height:1280px;display:block}
+.frame{position:absolute;inset:22px;border:1.4px solid var(--frame);pointer-events:none}
+.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(107,90,52,.28);pointer-events:none}
+.hdr{position:absolute;left:0;right:0;top:46px;display:flex;align-items:center;justify-content:center;gap:18px;pointer-events:none}
+.hdr .hl{width:96px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim))}
+.hdr .hl.r{background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.hdr .ht{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.22em;color:var(--gold);text-indent:.22em}
+.hdr .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;margin:0 4px;opacity:.9}
+#scenes{position:absolute;left:0;right:0;top:128px;bottom:136px;display:flex;align-items:center;justify-content:center}
+.scene{position:absolute;left:74px;right:74px;top:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;will-change:opacity,transform}
+.ln{font-family:var(--serif);font-size:35px;line-height:1.42;color:var(--cream);margin:7px 0;opacity:0;will-change:opacity,transform;white-space:normal;word-break:keep-all;overflow-wrap:normal;max-width:572px}
+.ln.dim{color:var(--muted);font-size:29px}
+.ln.small{font-family:var(--sans);font-size:22px;letter-spacing:.16em;color:var(--muted);margin:4px 0}
+.ln.gold{color:var(--gold)}
+.ln.big{font-size:44px;line-height:1.36;font-weight:700}
+.ln.huge{font-size:62px;line-height:1.28;font-weight:700;letter-spacing:-.01em}
+.ln.label{font-family:var(--serif);font-size:27px;letter-spacing:.14em;color:var(--gold);margin-top:22px;margin-bottom:4px}
+.ln.row{font-family:var(--sans);font-size:31px;line-height:1.35;margin:11px 0;padding-bottom:9px;border-bottom:1px dashed rgba(107,90,52,.55);max-width:560px}
+.ln.pill{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.38;color:#1a1408;background:var(--gold);border-radius:30px;padding:15px 30px;margin-top:26px;white-space:normal;max-width:540px}
+.ln .cursor{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-.12em;margin-left:2px;opacity:0}
+.counter-scene .above{font-family:var(--sans);font-size:28px;color:var(--muted);margin:0 0 6px}
+.counter-row{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:12px 0 8px;opacity:0}
+.big-num{font-family:var(--serif);font-weight:700;font-size:168px;line-height:1;letter-spacing:-.035em;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit{font-family:var(--serif);font-size:44px;color:var(--gold)}
+.counter-scene .bl{font-family:var(--serif);font-size:34px;color:var(--cream);margin:8px 0;opacity:0}
+.counter-scene .bl.punch{font-size:50px;font-weight:700;color:var(--gold);margin-top:22px}
+.chev{width:34px;height:34px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin-top:30px;opacity:0}
+#progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(107,90,52,.25);display:none}
+#progress i{display:block;height:100%;width:0;background:var(--gold)}
+body.capture #progress{display:none}
+#ui{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:14px;align-items:center;font-family:var(--sans);font-size:13px;color:#c9c1ae;z-index:10}
+body.capture #ui{display:none}
+#ui button{font:inherit;color:#e8e2d4;background:rgba(20,18,14,.82);border:1px solid rgba(228,181,82,.4);border-radius:999px;padding:8px 16px;cursor:pointer}
+#ui button.on{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
+#ui .langs{display:flex;gap:6px}
+#ui .tc{min-width:112px;text-align:center;font-variant-numeric:tabular-nums;opacity:.85}
+@media (max-width:760px){ #ui{gap:8px;font-size:12px;bottom:8px} #ui button{padding:7px 11px} }
+</style>
+</head>
+<body>
+<div id="wrap">
+ <div id="stage">
+  <canvas id="fx" width="720" height="1280"></canvas>
+  <div class="frame"></div>
+  <div class="hdr"><span class="hl"></span><span class="dot"></span><span class="ht" id="hdrText">许龙焕的AI</span><span class="dot"></span><span class="hl r"></span></div>
+  <div id="scenes"></div>
+  <div id="progress"><i></i></div>
+ </div>
+</div>
+<div id="ui">
+  <button id="btnPlay" class="on">일시정지</button>
+  <button id="btnReplay">다시보기</button>
+  <span class="tc" id="tc">0.0 / 0.0</span>
+  <span class="langs">
+    <button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button>
+  </span>
+</div>
+<script>
+const DATA = __DATA__;
+const DURATION = __DURATION__;
+const params = new URLSearchParams(location.search);
+const CAPTURE = params.get('capture') === '1';
+let lang = params.get('lang') || 'ko';
+if (!DATA[lang]) lang = 'ko';
+document.documentElement.lang = lang;
+if (CAPTURE) document.body.classList.add('capture');
+
+const stage = document.getElementById('stage');
+const scenesRoot = document.getElementById('scenes');
+const fx = document.getElementById('fx');
+const ctx = fx.getContext('2d');
+const progressBar = document.querySelector('#progress i');
+const tc = document.getElementById('tc');
+
+let sceneEls = [];
+let totalChars = 0;
+
+function clamp(v,a=0,b=1){ return v<a?a:(v>b?b:v); }
+function easeOut(x){ x=clamp(x); return 1-Math.pow(1-x,3); }
+
+function splitLine(cls){
+  const el = document.createElement('div');
+  el.className = 'ln ' + (cls||'');
+  const tx = document.createElement('span'); tx.className='tx';
+  const cur = document.createElement('span'); cur.className='cursor';
+  el.appendChild(tx); el.appendChild(cur);
+  return {el, tx, cur};
+}
+
+function sceneDur(sc){ return sc.end - sc.at; }
+
+function build(lg){
+  scenesRoot.innerHTML = '';
+  sceneEls = [];
+  for (const sc of DATA[lg]){
+    const box = document.createElement('div');
+    box.className = 'scene' + (sc.kind === 'counter' ? ' counter-scene' : '');
+    box.dataset.id = sc.id;
+    const items = [];
+    if (sc.kind === 'counter'){
+      const above = document.createElement('div'); above.className='above'; above.textContent = sc.above[0];
+      box.appendChild(above); items.push({kind:'above', el:above, dt:0.25});
+      const row = document.createElement('div'); row.className='counter-row';
+      const num = document.createElement('span'); num.className='big-num'; num.textContent='0';
+      const unit = document.createElement('span'); unit.className='unit'; unit.textContent=sc.unit;
+      row.appendChild(num); row.appendChild(unit); box.appendChild(row);
+      items.push({kind:'counter', el:row, num, dt:1.25});
+      for (let i=0;i<sc.below.length;i++){
+        const bl = document.createElement('div'); bl.className='bl'+(i===sc.punch_gold?' punch':'');
+        bl.textContent = sc.below[i]; box.appendChild(bl);
+        items.push({kind:'below', el:bl, dt: 3.4 + i*1.15});
+      }
+    } else if (sc.id === 's14'){
+      sc.lines.forEach((ln, i)=>{
+        const sp = splitLine(ln.cls); sp.el.dataset.text = ln.text;
+        sp.tx.textContent = ''; box.appendChild(sp.el);
+        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, text:ln.text, cls:ln.cls, dt: i===0?0.5:2.3, typed: !(ln.cls||'').includes('pill')});
+      });
+      const chev = document.createElement('div'); chev.className='chev'; box.appendChild(chev);
+      items.push({kind:'chev', el:chev, dt:3.1});
+    } else {
+      sc.lines.forEach(ln=>{
+        const sp = splitLine(ln.cls); sp.el.dataset.text = ln.text;
+        sp.tx.textContent = ''; box.appendChild(sp.el);
+        items.push({kind:'line', el:sp.el, tx:sp.tx, cur:sp.cur, text:ln.text, cls:ln.cls, dt:ln.dt,
+                    typed: !(ln.cls||'').includes('pill') && !(ln.cls||'').includes('row') && !(ln.cls||'').includes('big') ? true : !(ln.cls||'').includes('pill')});
+      });
+    }
+    box.style.display='none';
+    scenesRoot.appendChild(box);
+    sceneEls.push({scene:sc, el:box, items});
+  }
+  layoutAll();
+  // pick language buttons
+  document.querySelectorAll('#ui [data-l]').forEach(b=>b.classList.toggle('on', b.dataset.l === lg));
+}
+
+function fitLine(el, base, maxW){
+  let sz = base;
+  el.style.fontSize = sz + 'px';
+  let guard = 0;
+  while (el.scrollWidth > maxW && sz > 20 && guard < 80){ sz -= 1.5; el.style.fontSize = sz + 'px'; guard++; }
+  return sz;
+}
+
+function layoutAll(){
+  for (const se of sceneEls){
+    const box = se.el;
+    box.style.display='flex';
+    if (se.scene.kind === 'counter'){
+      // shrink the big number for "10,000" width
+      const num = box.querySelector('.big-num');
+      // measure with actual end text
+      num.textContent = '10,000';
+      fitLine(num, 168, 420);
+    } else if (se.scene.id === 's14'){
+      // lines fitted individually below
+    }
+    // fit each line — measure with its real text, then clear
+    for (const it of se.items){
+      if (it.kind === 'line'){
+        it.el.style.maxWidth = '572px';
+        it.el.style.whiteSpace = 'normal';
+        if (it.tx) it.tx.textContent = it.text;
+        if (it.cls.includes('pill')){
+          it.el.style.maxWidth = '540px';
+          it.el.style.fontSize = '23px';
+          it.el.style.whiteSpace = 'normal';
+          it.el.style.padding = '15px 30px';
+          it.el.style.borderRadius = '30px';
+        } else {
+          const base = it.cls.includes('huge') ? 62 : it.cls.includes('big') ? 44 : it.cls.includes('row') ? 31 : it.cls.includes('label') ? 27 : it.cls.includes('small') ? 22 : it.cls.includes('dim') ? 29 : 35;
+          fitLine(it.el, base, 572);
+        }
+      }
+    }
+    box.style.opacity = '0';
+    box.style.transform = 'none';
+    const avail = 900;
+    const measure = ()=>{
+      let h = 0;
+      for (const k of box.children){
+        const cs = getComputedStyle(k);
+        if (k.style.display === 'none') continue;
+        h += k.offsetHeight + parseFloat(cs.marginTop||0) + parseFloat(cs.marginBottom||0);
+      }
+      return h;
+    };
+    let guard = 0;
+    while (measure() > avail && guard < 12){
+      const els = [...box.querySelectorAll('.ln, .bl, .above, .big-num, .unit')];
+      els.forEach(el=>{
+        const cs = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = Math.max(13, cs*0.9) + 'px';
+      });
+      guard++;
+    }
+    // reset text for deterministic playback
+    for (const it of se.items){
+      if (it.kind === 'line'){ if (it.tx) it.tx.textContent = ''; it.el.style.opacity = '0'; }
+      else { it.el.style.opacity = '0'; }
+    }
+    if (se.scene.kind === 'counter'){
+      const num = box.querySelector('.big-num'); if (num) num.textContent = '0';
+    }
+    if (se.scene.id !== 's1') { box.style.display='none'; }
+    else box.style.display='flex';
+  }
+}
+
+// deterministic particles
+const stars = [];
+(function(){
+  let seed = 20271217;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  for (let i=0;i<86;i++){
+    stars.push({x: rnd()*720, y: rnd()*1280, r: .5 + rnd()*1.7, ph: rnd()*Math.PI*2, sp: .35 + rnd()*.9, dr: .2 + rnd()*.35, big: rnd() > .86});
+  }
+})();
+
+function drawStars(t){
+  ctx.clearRect(0,0,720,1280);
+  // subtle vignette from top and bottom
+  const g = ctx.createLinearGradient(0,0,0,1280);
+  g.addColorStop(0,'rgba(228,181,82,0.025)');
+  g.addColorStop(.45,'rgba(0,0,0,0)');
+  g.addColorStop(1,'rgba(228,181,82,0.035)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,720,1280);
+  for (const s of stars){
+    const tw = .35 + .65*(0.5 + 0.5*Math.sin(t*s.sp*1.6 + s.ph));
+    const y = ((s.y - t*s.dr*6) % 1280 + 1280) % 1280;
+    ctx.beginPath();
+    ctx.fillStyle = s.big ? `rgba(228,181,82,${(tw*0.75).toFixed(3)})` : `rgba(216,211,199,${(tw*0.42).toFixed(3)})`;
+    ctx.arc(s.x, y, s.r, 0, Math.PI*2); ctx.fill();
+    if (s.big && tw > .72){
+      ctx.strokeStyle = `rgba(228,181,82,${((tw-.72)*0.8).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(s.x-5, y); ctx.lineTo(s.x+5, y); ctx.moveTo(s.x, y-5); ctx.lineTo(s.x, y+5); ctx.stroke();
+    }
+  }
+}
+
+let curLang = null;
+function ensureLang(lg){
+  if (curLang === lg) return;
+  curLang = lg; build(lg);
+}
+
+function render(t){
+  t = clamp(t, 0, DURATION);
+  ensureLang(lang);
+  for (const se of sceneEls){
+    const sc = se.scene;
+    const active = t >= sc.at && t < sc.end;
+    if (!active){ se.el.style.display = 'none'; se.el.style.opacity = '0'; continue; }
+    se.el.style.display = 'flex';
+    const local = t - sc.at;
+    const fadeIn = easeOut(local / .38);
+    const fadeOut = easeOut((sc.end - t) / .32);
+    const op = Math.min(fadeIn, fadeOut);
+    se.el.style.opacity = op.toFixed(3);
+    se.el.style.transform = `translateY(${((1-fadeIn)*10).toFixed(2)}px)`;
+
+    for (const it of se.items){
+      if (it.kind === 'line'){
+        const l = t - sc.at - it.dt;
+        if (l <= 0){ it.el.style.opacity = '0'; it.el.style.transform = 'translateY(12px)'; if (it.tx) it.tx.textContent=''; if (it.cur) it.cur.style.opacity='0'; continue; }
+        const p = easeOut(l / .42);
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `translateY(${((1-p)*14).toFixed(2)}px)`;
+        if (it.tx){
+          if (it.cls.includes('pill')){
+            it.tx.textContent = it.text; it.cur.style.opacity='0';
+          } else {
+            const full = it.text;
+            const rate = it.cls.includes('row') ? 55 : it.cls.includes('big') || it.cls.includes('huge') ? 28 : 32;
+            const n = Math.min(full.length, Math.floor(l * rate));
+            it.tx.textContent = full.slice(0, n);
+            const typing = n < full.length;
+            it.cur.style.opacity = typing ? String(0.55 + 0.45*Math.sin(t*22)) : '0';
+          }
+        }
+      } else if (it.kind === 'above'){
+        const p = easeOut((t - sc.at - it.dt)/.4);
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `translateY(${(1-p)*10}px)`;
+      } else if (it.kind === 'counter'){
+        const l = t - sc.at - it.dt;
+        if (l <= 0){ it.el.style.opacity='0'; it.num.textContent='0'; continue; }
+        const p = easeOut(l / 1.7);
+        it.el.style.opacity = Math.min(1, l/.3).toFixed(3);
+        const val = Math.round(10000 * p);
+        it.num.textContent = val.toLocaleString('en-US');
+        it.el.style.transform = `scale(${(0.96 + 0.04*p).toFixed(4)})`;
+      } else if (it.kind === 'below'){
+        const p = easeOut((t - sc.at - it.dt)/.45);
+        if (t - sc.at - it.dt <= 0){ it.el.style.opacity='0'; continue; }
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `translateY(${((1-p)*14).toFixed(2)}px)`;
+      } else if (it.kind === 'chev'){
+        const l = t - sc.at - it.dt;
+        const p = easeOut(l/.5);
+        const bob = Math.sin((t - sc.at)*3.2)*3;
+        it.el.style.opacity = p.toFixed(3);
+        it.el.style.transform = `rotate(45deg) translate(${(bob*0.4).toFixed(2)}px, ${(bob*0.4).toFixed(2)}px)`;
+      }
+    }
+    // subtle slow camera push for each scene
+    if (sc.kind !== 'counter'){
+      se.el.style.scale = (1 + 0.012 * clamp(local / sceneDur(sc))).toFixed(4);
+    }
+  }
+  drawStars(t);
+  progressBar.style.width = (100 * t / DURATION).toFixed(2) + '%';
+  if (!CAPTURE){
+    tc.textContent = t.toFixed(1) + ' / ' + DURATION.toFixed(1);
+    document.getElementById('btnPlay').textContent = playing ? '일시정지' : '재생';
+  }
+}
+
+// ---------- transport ----------
+let playing = true;
+let clock = 0;           // current time in seconds
+let lastTs = null;
+let endHold = 0;
+let frozen = false;
+
+const FIXED_T = params.get('t');
+
+function loop(ts){
+  if (lastTs === null) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs)/1000);
+  lastTs = ts;
+  if (!frozen && playing){
+    clock += dt;
+    if (clock >= DURATION){
+      clock = DURATION; endHold += dt;
+      if (endHold > 2.2){ clock = 0; endHold = 0; } // loop
+    }
+  }
+  render(clock);
+  requestAnimationFrame(loop);
+}
+
+function scaleStage(){
+  if (CAPTURE) { stage.style.transform = 'none'; return; }
+  const uiH = innerWidth < 760 ? 56 : 64;
+  const s = Math.min(innerWidth/720, (innerHeight - uiH)/1280);
+  stage.style.transform = `scale(${s.toFixed(4)})`;
+}
+
+function setLang(lg){
+  if (!DATA[lg]) return;
+  lang = lg; curLang = null;
+  document.documentElement.lang = lg;
+  const u = new URL(location.href);
+  u.searchParams.set('lang', lg);
+  try { history.replaceState(null, '', u); } catch(e){}
+}
+
+document.querySelectorAll('#ui [data-l]').forEach(b=>{
+  b.addEventListener('click', ()=>{ setLang(b.dataset.l); render(clock); });
+});
+document.getElementById('btnPlay').addEventListener('click', ()=>{
+  playing = !playing; lastTs = null;
+});
+document.getElementById('btnReplay').addEventListener('click', ()=>{
+  clock = 0; endHold = 0; playing = true; lastTs = null;
+});
+window.addEventListener('keydown', e=>{
+  if (e.code === 'Space'){ e.preventDefault(); playing = !playing; lastTs = null; }
+  if (e.key === 'r' || e.key === 'R'){ clock = 0; endHold = 0; playing = true; lastTs = null; }
+});
+
+// capture API
+function setTime(t){
+  frozen = true; playing = false;
+  clock = clamp(parseFloat(t)||0, 0, DURATION);
+  render(clock);
+  return true;
+}
+window.setTime = setTime;
+window.__duration = DURATION;
+window.__ready = false;
+
+window.addEventListener('resize', ()=>{ scaleStage(); });
+scaleStage();
+if (FIXED_T !== null && FIXED_T !== ''){
+  frozen = true; playing = false; clock = clamp(parseFloat(FIXED_T)||0, 0, DURATION);
+} else if (CAPTURE){
+  frozen = true; playing = false; clock = 0;
+}
+
+// wait for fonts before first layout
+Promise.resolve(document.fonts && document.fonts.ready ? document.fonts.ready : null).then(()=>{
+  ensureLang(lang);
+  render(clock);
+  window.__ready = true;
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    html = TEMPLATE.replace("__DATA__", json.dumps(DATA, ensure_ascii=False, separators=(",", ":")))
+    html = html.replace("__DURATION__", str(DURATION))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(html, encoding="utf-8")
+    print("wrote", OUT, len(html), "bytes")
+
+
+if __name__ == "__main__":
+    main()
