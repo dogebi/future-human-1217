@@ -1,111 +1,111 @@
 #!/usr/bin/env python3
-"""Synthesise an original, restrained ambient bed for the 112.47s motion piece:
-low A drone, slow minor pad, soft 191.4 BPM pulse + 8th ticks, low thump on scene cuts.
-No sampled/copyrighted material. Writes ~/motion-work/bed.wav (48k mono).
+"""Typing-only soundtrack for the 112.47s motion piece.
+
+No drone, no pad, no BGM, no continuous pulse — just a short 'ta/da' key click for
+each character actually typed on screen (same timings/rates as motion/index.html,
+zh render). Deterministic (seeded). Writes ~/motion-work/typing.wav.
 """
-import math
 import pathlib
+import sys
 import wave
+
 import numpy as np
 
+BASE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE / "scripts"))
+import make_motion as MM  # noqa: E402  (reuse language data + timeline)
+
 SR = 48000
-DUR = 112.47
-OUT = pathlib.Path.home() / "motion-work" / "bed.wav"
-SCENE_STARTS = [0, 8, 18, 25, 37, 50, 58, 63, 72, 78, 90, 95, 102, 107]
-BPM = 191.4
-BEAT = 60.0 / BPM
+DUR = MM.DURATION
+OUT = pathlib.Path.home() / "motion-work" / "typing.wav"
+LANG = "zh"
 
-N = int(SR * DUR)
-t = np.arange(N, dtype=np.float64) / SR
 
-# --- low drone (A1/A2 + fifth), slow beating
-drone = (
-    0.055 * np.sin(2 * np.pi * 55.0 * t) * (0.82 + 0.18 * np.sin(2 * np.pi * 0.055 * t))
-    + 0.030 * np.sin(2 * np.pi * 110.0 * t + 0.4)
-    + 0.020 * np.sin(2 * np.pi * 82.41 * t + 1.1)
-    + 0.012 * np.sin(2 * np.pi * 110.7 * t + 2.0)
-)
+def typing_events():
+    """Return sorted absolute times of visible typed characters, with char info."""
+    ev = []
+    for sc in MM.DATA[LANG]:
+        if sc["kind"] == "counter":
+            continue
+        for li, ln in enumerate(sc["lines"]):
+            cls = ln["cls"] or ""
+            if "pill" in cls:
+                continue
+            if sc["id"] == "s14":
+                # s14 line 0 uses dt 0.5 in the HTML build; line 1 is the pill
+                dt = 0.5
+            else:
+                dt = ln["dt"]
+            rate = 42.0 if "row" in cls else 24.0 if ("big" in cls or "huge" in cls) else 28.0
+            for k, ch in enumerate(ln["text"]):
+                t = sc["at"] + dt + (k + 1) / rate
+                if ch in " \u3000":
+                    continue  # spaces have no visible glyph / no key click
+                ev.append((t, li, k, ch))
+    ev.sort(key=lambda x: x[0])
+    # keep clicks at least 32 ms apart (avoid machine-gun buzz when lines type fast)
+    out = []
+    last = -1.0
+    for t, li, k, ch in ev:
+        if t < last + 0.032:
+            t = last + 0.032
+        out.append((t, li, k, ch))
+        last = t
+    return out
 
-# --- slow pad: 8-bar-ish chord cycle (Am -> F -> C -> G low voicings), soft swell
-chords = [
-    (110.00, 130.81, 164.81),
-    (87.31, 110.00, 130.81),
-    (98.00, 130.81, 164.81),
-    (92.50, 123.47, 146.83),
-]
-pad = np.zeros(N)
-seg = 16.0
-for k, start in enumerate(np.arange(0, DUR, seg)):
-    f0, f1, f2 = chords[k % len(chords)]
-    i0 = int(start * SR)
-    i1 = min(N, int((start + seg) * SR))
-    tt = t[i0:i1] - start
-    # gain envelope: swell in, hold, fade out (overlaps next chord)
-    env = np.clip(tt / 3.0, 0, 1) * np.clip((seg - tt) / 3.0, 0, 1)
-    env = env ** 1.6
-    for f, a in ((f0, 0.020), (f1, 0.013), (f2, 0.010)):
-        pad[i0:i1] += a * env * (np.sin(2 * np.pi * f * tt + 0.2 * np.sin(2 * np.pi * 0.17 * tt)) + 0.35 * np.sin(2 * np.pi * (f * 2) * tt + 1.0))
 
-# --- pulse: 4/4 soft kick pulses at 191.4 BPM
-pulse = np.zeros(N)
-beat_idx = 0
-while beat_idx * BEAT < DUR:
-    bt = beat_idx * BEAT
-    i0 = int(bt * SR)
-    L = int(0.30 * SR)
-    i1 = min(N, i0 + L)
-    if i1 <= i0:
-        break
-    tt = t[i0:i1] - bt
-    accent = 1.0 if beat_idx % 4 == 0 else (0.55 if beat_idx % 2 == 0 else 0.38)
-    env = np.exp(-tt * 15.0) * (1 - np.exp(-tt * 800.0))
-    f = 46.0 + 38.0 * np.exp(-tt * 24.0)
-    pulse[i0:i1] += 0.10 * accent * env * np.sin(2 * np.pi * f * tt)
-    beat_idx += 1
+def make_click(rng, variant=0):
+    """One short typewriter-ish click (~45 ms): thock + noise tick + small metal ping."""
+    L = int(0.045 * SR)
+    tt = np.arange(L, dtype=np.float64) / SR
+    n = rng.standard_normal(L)
+    kernel = np.ones(18) / 18.0
+    hp = n - np.convolve(n, kernel, mode="same")
+    if variant == 0:
+        f_thock, f_ping, a_ping = 150.0, 1900.0, 0.22
+    else:
+        f_thock, f_ping, a_ping = 172.0, 2350.0, 0.17
+    pitch = 0.92 + rng.random() * 0.16
+    amp = 0.55 + rng.random() * 0.35
+    env_thock = np.exp(-tt * 95.0)
+    env_noise = np.exp(-tt * 700.0)
+    env_ping = np.exp(-tt * 420.0)
+    click = (
+        0.80 * env_thock * np.sin(2 * np.pi * f_thock * pitch * tt)
+        + 0.55 * env_noise * hp
+        + a_ping * env_ping * np.sin(2 * np.pi * f_ping * pitch * tt)
+    )
+    gate = np.clip(tt / 0.0015, 0, 1)  # tiny attack to avoid digital pop
+    return (amp * gate * click * 0.42).astype(np.float64)
 
-# --- 8th-note soft ticks (very quiet, filtered sine)
-ticks = np.zeros(N)
-step = BEAT / 2.0
-k = 0
-while k * step < DUR:
-    st = k * step
-    i0 = int(st * SR)
-    L = int(0.03 * SR)
-    i1 = min(N, i0 + L)
-    if i1 <= i0:
-        break
-    tt = t[i0:i1] - st
-    env = np.exp(-tt * 260.0)
-    ticks[i0:i1] += 0.012 * env * (np.sin(2 * np.pi * 2300.0 * tt) + 0.4 * np.sin(2 * np.pi * 3200.0 * tt))
-    k += 1
 
-# --- low thump at scene cuts
-thump = np.zeros(N)
-for sc in SCENE_STARTS:
-    i0 = int(sc * SR)
-    L = int(1.1 * SR)
-    i1 = min(N, i0 + L)
-    tt = t[i0:i1] - sc
-    env = np.exp(-tt * 4.2) * (1 - np.exp(-tt * 120.0))
-    thump[i0:i1] += 0.075 * env * np.sin(2 * np.pi * 43.0 * tt)
+def main():
+    rng = np.random.default_rng(20271217)
+    events = typing_events()
+    N = int(SR * DUR)
+    mix = np.zeros(N, dtype=np.float64)
+    for idx, (t, li, k, ch) in enumerate(events):
+        i0 = int(t * SR)
+        variant = (k + li) % 2 if ch not in "，。、；：？！…”』」）" else 0
+        clk = make_click(rng, variant)
+        if ch in "，。、；：？！…”』」）":
+            clk *= 0.72
+        i1 = min(N, i0 + len(clk))
+        if i1 > i0:
+            mix[i0:i1] += clk[: i1 - i0]
 
-mix = drone + pad + pulse + ticks + thump
+    peak = float(np.max(np.abs(mix))) or 1.0
+    mix = mix / peak * 0.55
+    pcm = np.int16(np.clip(mix, -1, 1) * 32767)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(OUT), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    print("wrote", OUT, "events", len(events), "peak_norm", round(peak, 4),
+          "first", round(events[0][0], 2), "last", round(events[-1][0], 2))
 
-# gentle high-pass / DC removal via simple difference (blocks DC and sub rumble)
-mix = mix - np.mean(mix)
-# fade in / out
-fi = int(1.2 * SR)
-fo = int(2.6 * SR)
-mix[:fi] *= np.linspace(0, 1, fi) ** 1.5
-mix[-fo:] *= np.linspace(1, 0, fo) ** 1.2
 
-peak = float(np.max(np.abs(mix)))
-mix = mix / peak * 0.55
-pcm = np.int16(np.clip(mix, -1, 1) * 32767)
-OUT.parent.mkdir(parents=True, exist_ok=True)
-with wave.open(str(OUT), "wb") as w:
-    w.setnchannels(1)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes(pcm.tobytes())
-print("wrote", OUT, len(pcm) / SR, "s peak_norm", peak)
+if __name__ == "__main__":
+    main()

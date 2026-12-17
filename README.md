@@ -26,9 +26,10 @@ video **《未来人类会怎么样？》** — “Xu Longhuan's AI” on 10,000
   glow, compact bottom controls) and fills phones edge-to-edge (tall screens crop only the side padding;
   decorative frame pulls inward).
 - `motion/future-human-motion.mp4` — 112.46 s, 720×1280, 24 fps, H.264/AAC, 6.5 MB; rendered frame by
-  frame from `motion/index.html` (2,699 frames) with `scripts/render_motion.py`. Audio is an original
-  synthesised ambient bed (`scripts/make_audio.py`, 191.4 BPM pulse matching the breakdown) — no source
-  BGM or sampled material is used.
+  frame from `motion/index.html` (2,699 frames) with `scripts/render_motion.py`. Audio is typing-only:
+  `scripts/make_audio.py` synthesises a short key click for each character actually typed (463 clicks over
+  the 112.47 s timeline, 45 ms each, 32 ms minimum gap) and leaves every other moment silent — no BGM,
+  no drone, no continuous pulse, no sampled material.
 - `scripts/build.py` — one builder holding all four translations, the original Chinese card text and inline SVGs (10,000 card, 2056 card, 2027 end card)
 
 The source mp4 is **not** hosted here. Frames are quotations; rights holders can request removal.
@@ -51,11 +52,11 @@ The source mp4 is **not** hosted here. Frames are quotations; rights holders can
 ```bash
 python3 scripts/build.py          # static 4-locale teardown site
 python3 scripts/make_motion.py    # motion/index.html
-python3 scripts/make_audio.py     # ~/motion-work/bed.wav (synthesised bed)
+python3 scripts/make_audio.py     # ~/motion-work/typing.wav (typing-only clicks)
 python3 scripts/render_motion.py --prepare
 python3 scripts/render_motion.py --workers 4    # 2,699 frames -> ~/motion-work/frames
 python3 scripts/render_motion.py --encode       # silent mp4
-# then mux bed.wav (loudnorm I=-21) into motion/future-human-motion.mp4
+# then mux typing.wav into motion/future-human-motion.mp4
 ```
 
 The 112.47-second motion piece uses the latest site content: name `许龙焕` everywhere, 14 scenes
