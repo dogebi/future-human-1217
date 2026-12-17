@@ -20,6 +20,8 @@ video **《未来人类会怎么样？》** — “Xu Longhuan's AI” on 10,000
 - `motion/index.html` — deterministic 720×1280 kinetic-typography recreation of the original film from
   the latest site content (14 cards, 4 languages via `?lang=ko|en|zh|ja`, `?t=<sec>`, `?capture=1`).
   Single file, no external assets/CDN. Autoplays with play/pause/replay controls and language switch.
+  Typing effect matches the source: a glowing gold cursor blinks at the end of the active line and each
+  freshly typed character flashes bright for ~0.16 s before settling.
 - `motion/future-human-motion.mp4` — 112.46 s, 720×1280, 24 fps, H.264/AAC, 6.5 MB; rendered frame by
   frame from `motion/index.html` (2,699 frames) with `scripts/render_motion.py`. Audio is an original
   synthesised ambient bed (`scripts/make_audio.py`, 191.4 BPM pulse matching the breakdown) — no source
