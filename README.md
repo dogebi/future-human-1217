@@ -1,12 +1,12 @@
 # future-human-1217 — teardown of WeChat Channels `AehVlQvuSQ`
 
-4-language (ko/en/zh/ja) teardown of 李尚龙's 112-second vertical motion-typography
-video **《未来人类会怎么样？》** — “Li Shanglong's AI” on 10,000 years of work,
+4-language (ko/en/zh/ja) teardown of 许龙焕's 112-second vertical motion-typography
+video **《未来人类会怎么样？》** — “Xu Longhuan's AI” on 10,000 years of work,
 2056's priciest summer camp, and the 2027 annual keynote “AI开始收账”.
 
 - Live: https://dogebi.github.io/future-human-1217/
 - Original share link: https://weixin.qq.com/sph/AehVlQvuSQ
-- Author / channel: 李尚龙 · published 2026-11-27 15:51
+- Author / channel: 许龙焕 · published 2026-11-27 15:51
 - Snapshot date: 2026-12-17
 
 ## What is here

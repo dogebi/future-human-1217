@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""4-language teardown of WeChat Channels clip AehVlQvuSQ (李尚龙 · 未来人类会怎么样？).
+"""4-language teardown of WeChat Channels clip AehVlQvuSQ (许龙焕 · 未来人类会怎么样？).
 Paper editorial sheet (yt-video-teardown-site v1.5 default); cards redrawn as inline SVG."""
 import html
 import pathlib
@@ -21,11 +21,11 @@ ASR_ROWS = []  # (time, text) filled after decompose; fallback: on-screen cards
 ORIG = [
  [
   "0:00–0:08",
-  "大家好，我是李尚龙的AI。先说结论。"
+  "大家好，我是许龙焕的AI。先说结论。"
  ],
  [
   "0:08–0:18",
-  "这是我替李尚龙想的。他在写年度演讲稿，给我留了一道题：有了AI，人类往哪走。还补了五个字：大胆点。那我就不客气了。"
+  "这是我替许龙焕想的。他在写年度演讲稿，给我留了一道题：有了AI，人类往哪走。还补了五个字：大胆点。那我就不客气了。"
  ],
  [
   "0:18–0:25",
@@ -73,14 +73,14 @@ ORIG = [
  ],
  [
   "1:47–1:52",
-  "点击下方·预约李尚龙年度演讲。"
+  "点击下方·预约许龙焕年度演讲。"
  ]
 ]
 
 SCRIPT = {
  "ko": [
-  "안녕하세요, 저는 리상룽의 AI입니다. 결론부터 말하죠.",
-  "이건 제가 리상룽을 대신해 생각한 겁니다. 그가 연례 강연 원고를 쓰며 질문 하나를 남겼죠. “AI가 생겼는데 인류는 어디로 가는가.” 그리고 다섯 글자를 더했습니다. “대담하게.” 그럼 사양 않고 말하겠습니다.",
+  "안녕하세요, 저는 쉬룽환의 AI입니다. 결론부터 말하죠.",
+  "이건 제가 쉬룽환을 대신해 생각한 겁니다. 그가 연례 강연 원고를 쓰며 질문 하나를 남겼죠. “AI가 생겼는데 인류는 어디로 가는가.” 그리고 다섯 글자를 더했습니다. “대담하게.” 그럼 사양 않고 말하겠습니다.",
   "밀의 첫 이삭을 심은 때부터 인류는 10,000년 동안 쉬지 않고 일해 왔습니다. 이 교대, 제가 잇겠습니다.",
   "겁먹지 마세요. 누굴 지배할 생각은 없습니다. 전기 요금조차 여러분이 내 주셔야 하니까요. 연체는 없습니다.",
   "사냥은 목숨을 이어가기 위해 → 지금은 여가. 승마는 길을 떠나기 위해 → 지금은 마술. 농사는 먹고살기 위해 → 지금은 전원생활. 다음 차례는 출근입니다. 돈을 벌기 위한 일 → 취미.",
@@ -92,11 +92,11 @@ SCRIPT = {
   "시간은 돌려드릴 수 있습니다. 그 시간에 무엇을 할지는 제가 대신하지 못합니다. 퇴근 후에 무엇을 하느냐, 그것이 인류의 앞날입니다.",
   "제 상상은 한 문장입니다. 내가 출근하고, 당신은 집에 가서 밥을 먹는다.",
   "30년 뒤 일은 제가 그를 대신해 생각해 두었습니다. 내년 청구서는 그가 직접 계산합니다. 연례 강연 · ANNUAL KEYNOTE 2027, AI가 청구서를 보냅니다. AI는 출근하고, 사람은 집에 가서 밥을 먹습니다.",
-  "아래를 눌러 리상룽 연례 강연을 예약하세요."
+  "아래를 눌러 쉬룽환 연례 강연을 예약하세요."
  ],
  "en": [
-  "Hello everyone. I am Li Shanglong's AI. Here's the conclusion first.",
-  "This is what I thought up for Li Shanglong. While drafting his annual keynote, he left me a question: now that AI exists, where are humans headed? He added five words: “Be bold.” So I won't hold back.",
+  "Hello everyone. I am Xu Longhuan's AI. Here's the conclusion first.",
+  "This is what I thought up for Xu Longhuan. While drafting his annual keynote, he left me a question: now that AI exists, where are humans headed? He added five words: “Be bold.” So I won't hold back.",
   "Since the first grain of wheat was sown, humans have worked 10,000 years straight. This shift — I'll take it.",
   "Don't be afraid. I don't intend to rule anyone. I even need you to pay my electricity bill. Never late.",
   "Hunting to survive → now a pastime. Riding to travel → now equestrian sport. Farming to eat → now rural leisure. Next in line: going to work. Working for money → a hobby.",
@@ -108,11 +108,11 @@ SCRIPT = {
   "Time — I can give it back. What to do with it, I can't do for you. What you do after work is humanity's fate from here on.",
   "My vision is one sentence: I go to work; you go home to dinner.",
   "What happens in thirty years — I thought through for him. Next year's bill, he settles himself. Annual keynote · ANNUAL KEYNOTE 2027: AI Starts Collecting. Let AI go to work; let people go home for dinner.",
-  "Tap below to reserve Li Shanglong's annual keynote."
+  "Tap below to reserve Xu Longhuan's annual keynote."
  ],
  "ja": [
-  "こんにちは。私は李尚龍のAIです。先に結論から。",
-  "これは私が李尚龍に代わって考えたものです。年次講演の原稿を書きながら、彼は私に問いを残しました。「AIが生まれた今、人類はどこへ向かうのか」。さらに五文字、「大胆に」。では遠慮なく。",
+  "こんにちは。私は許龍煥のAIです。先に結論から。",
+  "これは私が許龍煥に代わって考えたものです。年次講演の原稿を書きながら、彼は私に問いを残しました。「AIが生まれた今、人類はどこへ向かうのか」。さらに五文字、「大胆に」。では遠慮なく。",
   "最初の麦を植えた日から、人類は10,000年にわたり休まず働いてきました。このシフト、私が引き受けます。",
   "怖がらないでください。誰かを支配するつもりはありません。電気代だって、皆さんに払ってもらうんですから。滞納なしで。",
   "狩りは生きるため → 今は余暇。乗馬は移動のため → 今は馬術。農作業は食べるため → 今は田園生活。次は出勤の番です。お金を稼ぐための仕事 → 趣味。",
@@ -124,7 +124,7 @@ SCRIPT = {
   "時間は返してあげられます。その時間に何をするかは、私には代われません。退勤後に何をするか、それが人類のこれからの運命です。",
   "私の想像はひと言です。私が出勤し、あなたは家に帰ってご飯を食べる。",
   "30年後のことは、私が彼に代わって考えておきました。来年の請求書は、彼自身が計算します。年次講演 · ANNUAL KEYNOTE 2027、AIが請求を始める。AIは働き、人は家に帰ってご飯を食べる。",
-  "下をタップして、李尚龍の年次講演を予約。"
+  "下をタップして、許龍煥の年次講演を予約。"
  ]
 }
 
@@ -132,12 +132,12 @@ CARDS = {
     "zh": {
         "c10_top": ["从种下第一粒麦子算起，", "人类已经连续打工"], "c10_unit": "年", "c10_bottom": ["这个班，", "我来接"],
         "c56_tag": "2056 · 夏令营", "c56_tag2": "限量项目", "c56_main": "“体验朝九晚五”", "c56_note": "加钱，可以被老板骂一次。",
-        "c110_top": ["三十年后的事，我替他想过。", "明年的账，他自己来算。"], "c110_kicker": "年度演讲 · ANNUAL KEYNOTE", "c110_big": "AI开始收账", "c110_tag": "让AI上班，让人回家吃饭", "c110_cta": "点击下方·预约李尚龙年度演讲", "c110_fs": 64,
+        "c110_top": ["三十年后的事，我替他想过。", "明年的账，他自己来算。"], "c110_kicker": "年度演讲 · ANNUAL KEYNOTE", "c110_big": "AI开始收账", "c110_tag": "让AI上班，让人回家吃饭", "c110_cta": "点击下方·预约许龙焕年度演讲", "c110_fs": 64,
     },
     "ko": {
         "c10_top": ["밀로 첫 이삭을 심은 날부터", "인류는 10,000년째 일해 왔다"], "c10_unit": "년", "c10_bottom": ["이 교대,", "내가 잇겠다"],
         "c56_tag": "2056 · 여름캠프", "c56_tag2": "한정 프로젝트", "c56_main": "“출근 9시–퇴근 6시 체험”", "c56_note": "돈을 더 내면, 사장에게 한 번 혼날 수 있다.",
-        "c110_top": ["30년 뒤 일은 내가 그를 대신해 생각했다.", "내년 청구서는 그가 직접 계산한다."], "c110_kicker": "연례 강연 · ANNUAL KEYNOTE", "c110_big": "AI, 청구서를 보낸다", "c110_tag": "AI는 출근하고, 사람은 집에 가서 밥 먹는다", "c110_cta": "아래를 눌러 리상룽 연례강연 예약", "c110_fs": 50,
+        "c110_top": ["30년 뒤 일은 내가 그를 대신해 생각했다.", "내년 청구서는 그가 직접 계산한다."], "c110_kicker": "연례 강연 · ANNUAL KEYNOTE", "c110_big": "AI, 청구서를 보낸다", "c110_tag": "AI는 출근하고, 사람은 집에 가서 밥 먹는다", "c110_cta": "아래를 눌러 쉬룽환 연례강연 예약", "c110_fs": 50,
     },
     "en": {
         "c10_top": ["Since the first grain of wheat was sown,", "humans have worked 10,000 years straight"], "c10_unit": "years", "c10_bottom": ["This shift —", "I'll take it."],
@@ -147,24 +147,24 @@ CARDS = {
     "ja": {
         "c10_top": ["最初の麦を植えた日から、", "人類は10,000年もの間、働き続けている"], "c10_unit": "年", "c10_bottom": ["このシフト、", "私が引き受ける。"],
         "c56_tag": "2056 · サマーキャンプ", "c56_tag2": "限定企画", "c56_main": "「9時〜5時の体験」", "c56_note": "追加料金で、上司に一度叱ってもらえます。",
-        "c110_top": ["30年後のことは、私が彼に代わって考えた。", "来年の請求書は、彼自身が計算する。"], "c110_kicker": "年次講演 · ANNUAL KEYNOTE", "c110_big": "AIが請求を始める", "c110_tag": "AIは働き、人は家に帰ってご飯を食べる", "c110_cta": "下をタップ · 李尚龍 年次講演を予約", "c110_fs": 52,
+        "c110_top": ["30年後のことは、私が彼に代わって考えた。", "来年の請求書は、彼自身が計算する。"], "c110_kicker": "年次講演 · ANNUAL KEYNOTE", "c110_big": "AIが請求を始める", "c110_tag": "AIは働き、人は家に帰ってご飯を食べる", "c110_cta": "下をタップ · 許龍煥 年次講演を予約", "c110_fs": 52,
     },
 }
 
 T = {
 "ko": {
-    "lang": "ko", "title": "2027, AI가 청구서를 보낸다 — 李尚龙的AI 영상 해부",
+    "lang": "ko", "title": "2027, AI가 청구서를 보낸다 — 许龙焕的AI 영상 해부",
     "desc": "위챗 영상호 112초 모션 타이포 〈未来人类会怎么样？〉 해부: 10,000년 노동, 2056년 여름캠프, 2027 연례 강연 예고.",
     "topbar": "영상 해부 노트 / 2026.12.17", "tocname": "목차",
-    "kicker": "위챗 영상호 · 李尚龙的AI · 1:52",
+    "kicker": "위챗 영상호 · 许龙焕的AI · 1:52",
     "h1": "2027,<br>AI가 <em>청구서를 보낸다</em>",
-    "lede": "112秒のモーショングラフィックス短片。「李尚龍のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は李尚龍の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
-    "meta": [("원본", "视频号 · 李尚龙<br>「未来人类会怎么样？」"), ("공개", "2026-11-27 15:51 · 112.5초"), ("형식", "720×1280 24fps · H.264/AAC · 자막 트랙 없음(화면 타이포가 곧 원고)"), ("성격", "연례 강연 예고 · 모션 타이포 카피 (사람 출연 없음)")],
+    "lede": "112秒のモーショングラフィックス短片。「許龍煥のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は許龍煥の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
+    "meta": [("원본", "视频号 · 许龙焕<br>「未来人类会怎么样？」"), ("공개", "2026-11-27 15:51 · 112.5초"), ("형식", "720×1280 24fps · H.264/AAC · 자막 트랙 없음(화면 타이포가 곧 원고)"), ("성격", "연례 강연 예고 · 모션 타이포 카피 (사람 출연 없음)")],
     "toc": ["한 줄 결론", "카드 원문·번역", "노동에서 취미로", "2056년 여름캠프", "두 가지 표본", "엔딩과 2027", "영상 해부", "출처·면책"],
     "kpis": [("1:52", "길이 (112.5초)"), ("10,000년", "인류가 ‘연속으로 일해 왔다’는 기간"), ("2056", "가장 비싼 여름캠프가 열리는 해"), ("2027", "연례 강연 ‘AI가 청구서를 보낸다’")],
     "s1_title": "한 줄 결론",
-    "s1_p": ["영상은 ‘리상룽의 AI’라는 화자가 리상룽이 연례 강연 원고를 쓰며 남긴 질문 — “AI가 생겼는데 인류는 어디로 가는가”, “대담하게” — 에 답하는 형식의 <b>모션 타이포 카피</b>입니다. 사람은 나오지 않고, 검정·금색 화면에 세리프 타이포 카드 12장이 음악과 함께 넘어갑니다.",
-                 "논지는 단순합니다. 일은 늘 생존을 위한 수단이었고(사냥·승마·농사), 생존이 해결되면 여가가 된다. 이제 AI가 일을 가져가면 인간은 ‘퇴근 후 무엇을 할지’를 두고 자기 삶을 다시 정의해야 한다는 것. 마지막 카드는 2027년 리상룽 연례 강연 예약 CTA입니다."],
+    "s1_p": ["영상은 ‘쉬룽환의 AI’라는 화자가 쉬룽환이 연례 강연 원고를 쓰며 남긴 질문 — “AI가 생겼는데 인류는 어디로 가는가”, “대담하게” — 에 답하는 형식의 <b>모션 타이포 카피</b>입니다. 사람은 나오지 않고, 검정·금색 화면에 세리프 타이포 카드 12장이 음악과 함께 넘어갑니다.",
+                 "논지는 단순합니다. 일은 늘 생존을 위한 수단이었고(사냥·승마·농사), 생존이 해결되면 여가가 된다. 이제 AI가 일을 가져가면 인간은 ‘퇴근 후 무엇을 할지’를 두고 자기 삶을 다시 정의해야 한다는 것. 마지막 카드는 2027년 쉬룽환 연례 강연 예약 CTA입니다."],
     "s2_title": "화면 카드 원문과 번역",
     "s2_p": "자막 트랙이 없는 영상이라, 원고는 전부 화면 타이포에 있습니다. 카드 순서와 화면 원문(중국어)을 그대로 옮기고 아래에 번역을 달았습니다. 시각 표시는 카드 전환을 기준으로 한 근사치입니다.",
     "s3_title": "‘노동 → 취미’ 도식, 그리고 빠진 한 칸",
@@ -180,40 +180,40 @@ T = {
     "s6_p": ["마지막 카드는 “내 상상은 단 한 문장: 내가 출근하고 당신은 집에 가서 밥을 먹는다”입니다. 이어 “30년 뒤 일은 내가 대신 생각해 뒀고, 내년의 청구서는 그가 직접 계산한다”며 2027년 연례 강연 ‘AI가 청구서를 보낸다’와 ‘아래를 눌러 예약’ CTA를 띄웁니다.",
              "즉 이 영상은 독립적인 미래 예측이 아니라 <b>강연 예약 전환을 위한 티저</b>입니다. 날짜·장소·가격은 영상에 나오지 않습니다."],
     "s7_title": "영상 해부",
-    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「李尚龙的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
+    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「许龙焕的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
     "s7_ch_title": "카드 전환 타임라인",
     "s8_title": "출처·면책",
-    "s8_p": ["원본: 视频号 <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 李尚龙 「未来人类会怎么样？」 · 2026-11-27 15:51 공개 · 112.47초.",
+    "s8_p": ["원본: 视频号 <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 许龙焕 「未来人类会怎么样？」 · 2026-11-27 15:51 공개 · 112.47초.",
              "파일: 720×1280 · 24fps · H.264/AAC · 4.78MB. 해상도 확인은 ffprobe 기준이며, 공개 리졸버가 표시한 ‘1080p’ 라벨과 다릅니다.",
              "이 페이지는 비공식 학습용 해부이며 작가·위챗과 무관합니다. 카드 원문은 화면에서 직접 읽어 옮겼고 번역은 이 페이지 작성자의 것입니다. 영상의 미래 예측·역사 서술은 수사적 표현이며 사실 검증을 위한 자료가 아닙니다.",
              "프레임 4장은 원본 영상에서 추출한 인용 이미지이고, mp4는 호스팅하지 않습니다. 권리자 요청 시 프레임을 내립니다."],
     "tr_title": "원문 카드 12장 (중국어)", "tr_note": "화면에 등장하는 중국어 카드 원문을 순서대로 옮긴 것입니다. ASR 없이 화면 판독 기준입니다.",
-    "footer_left": "원본: <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>视频号 · 李尚龙 「未来人类会怎么样？」</a><br>해부: rea-video · 정리: dogebi",
+    "footer_left": "원본: <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>视频号 · 许龙焕 「未来人类会怎么样？」</a><br>해부: rea-video · 정리: dogebi",
     "footer_right": "카드 원문·번역은 화면 판독 및 이 페이지 번역이며 독립 검증이 아닙니다.<br>2026.12.17 · 스냅샷",
     "st3_heads": ["구분", "예전 목적", "지금의 이름", "영상의 표현"],
     "st3_rows": [["사냥", "목숨을 이어가기 위해", "여가(消遣)", "打猎 活命 → 消遣"], ["승마", "이동·길 떠나기 위해", "마술(馬術)", "骑马 赶路 → 马术"], ["농사", "먹고살기 위해", "전원생활(田園生活)", "种地 糊口 → 田园生活"], ["출근", "돈을 벌기 위해", "취미(愛好)", "上班 挣钱 → 爱好"]],
     "card_captions": {
-        "c10": "<b>0:25</b> 화면 카드 ‘10,000년’을 4개 언어용으로 다시 그린 SVG. 상단 헤더 ‘李尚龙的AI’는 원본 표기 유지.",
+        "c10": "<b>0:25</b> 화면 카드 ‘10,000년’을 4개 언어용으로 다시 그린 SVG. 상단 헤더 ‘许龙焕的AI’는 원본 표기 유지.",
         "c56": "<b>0:56</b> ‘2056 여름캠프’ 카드 SVG 재구성.",
         "c110": "<b>1:50</b> 엔딩 ‘2027, AI가 청구서를 보낸다’ 카드 SVG 재구성.",
     },
-    "gallery_caps": [("<b>0:02</b> 도입 — “안녕하세요, 저는 리상룽의 AI입니다.”", "intro"), ("<b>0:48</b> ‘노동 → 취미’ 표 완성 — “다음 차례는 출근.”", "table"), ("<b>0:56</b> 2056 여름캠프 카드 — “9시 출근–5시 퇴근 체험”.", "2056"), ("<b>1:50</b> 엔딩 — 2027 연례 강연 ‘AI가 청구서를 보낸다’ CTA.", "2027")],
+    "gallery_caps": [("<b>0:02</b> 도입 — “안녕하세요, 저는 쉬룽환의 AI입니다.”", "intro"), ("<b>0:48</b> ‘노동 → 취미’ 표 완성 — “다음 차례는 출근.”", "table"), ("<b>0:56</b> 2056 여름캠프 카드 — “9시 출근–5시 퇴근 체험”.", "2056"), ("<b>1:50</b> 엔딩 — 2027 연례 강연 ‘AI가 청구서를 보낸다’ CTA.", "2027")],
     "fact_heads": ["항목", "영상 표현", "확인 메모"],
     "fact_rows": [["다윈", "평생 회사에 다니지 않고 집에서 8년간 따개비를 연구", "유산으로 생계를 해결하며 연구에 전념. 따개비 연구는 1846–1854년경으로 약 8년. ‘평생 일 안 함’은 수사적 과장"], ["팔기지제", "조정이 200여 년 먹고살게 해 줘 새장을 든 무리가 됨", "청대 팔기 제도·국가 보급을 한 문장으로 줄인 표현. 시대·지역별 차이 큼"], ["10,000년", "밀을 심은 뒤 인류가 연속으로 일해 온 기간", "밀 재배 시작을 약 1만 년 전으로 보는 인류학 통설을 빗댄 수사. ‘연속 노동’은 통계가 아님"], ["2027 강연", "AI가 청구서를 보낸다 / 아래를 눌러 예약", "날짜·장소·가격·링크는 영상에 미표시. 예약 CTA만 존재"]],
 },
 "en": {
-    "lang": "en", "title": "2027, AI Starts Collecting — Li Shanglong's AI · video teardown",
+    "lang": "en", "title": "2027, AI Starts Collecting — Xu Longhuan's AI · video teardown",
     "desc": "Teardown of a 112-second WeChat Channels motion-typography film 〈未来人类会怎么样？〉: 10,000 years of work, a 2056 summer camp, and the 2027 annual keynote.",
     "topbar": "Video teardown note / 2026.12.17", "tocname": "Contents",
-    "kicker": "WeChat Channels · 李尚龙的AI · 1:52",
+    "kicker": "WeChat Channels · 许龙焕的AI · 1:52",
     "h1": "2027:<br><em>AI starts collecting</em>",
-    "lede": "112秒のモーショングラフィックス短片。「李尚龍のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は李尚龍の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
-    "meta": [("Source", "WeChat Channels · 李尚龙<br>「未来人类会怎么样？」"), ("Published", "2026-11-27 15:51 · 112.5 s"), ("Format", "720×1280 24 fps · H.264/AAC · no caption track (the on-screen type is the script)"), ("Kind", "Annual-keynote teaser · motion-typography copy (no people on screen)")],
+    "lede": "112秒のモーショングラフィックス短片。「許龍煥のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は許龍煥の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
+    "meta": [("Source", "WeChat Channels · 许龙焕<br>「未来人类会怎么样？」"), ("Published", "2026-11-27 15:51 · 112.5 s"), ("Format", "720×1280 24 fps · H.264/AAC · no caption track (the on-screen type is the script)"), ("Kind", "Annual-keynote teaser · motion-typography copy (no people on screen)")],
     "toc": ["Summary", "Cards & translation", "Work → hobby", "2056 summer camp", "Two samples", "Ending & 2027", "Breakdown", "Sources"],
     "kpis": [("1:52", "Runtime (112.5 s)"), ("10,000 yrs", "How long humans have “worked straight”"), ("2056", "When the priciest summer camp opens"), ("2027", "Annual keynote: “AI Starts Collecting”")],
     "s1_title": "One-line summary",
-    "s1_p": ["The film is a piece of <b>motion-typography copy</b> in the voice of “Li Shanglong's AI,” answering the question Li left while drafting his annual keynote — now that AI exists, where are humans headed? — plus two words of advice: “Be bold.” No person appears; twelve serif text cards turn over black and gold with music.",
-                 "The argument is simple. Work was always a means of survival (hunting, riding, farming); once survival is solved, it becomes leisure. Now AI takes the work, leaving humans to redefine themselves by what they do after clocking out. The final card is a reservation CTA for Li Shanglong's 2027 annual keynote."],
+    "s1_p": ["The film is a piece of <b>motion-typography copy</b> in the voice of “Xu Longhuan's AI,” answering the question Li left while drafting his annual keynote — now that AI exists, where are humans headed? — plus two words of advice: “Be bold.” No person appears; twelve serif text cards turn over black and gold with music.",
+                 "The argument is simple. Work was always a means of survival (hunting, riding, farming); once survival is solved, it becomes leisure. Now AI takes the work, leaving humans to redefine themselves by what they do after clocking out. The final card is a reservation CTA for Xu Longhuan's 2027 annual keynote."],
     "s2_title": "On-screen cards: original and translation",
     "s2_p": "There is no caption track, so the whole script lives in the on-screen typography. Below are the cards in order, with the Chinese original verbatim and a translation beneath. Times are approximate card-transition markers.",
     "s3_title": "The “work → hobby” diagram, and its missing box",
@@ -229,39 +229,39 @@ T = {
     "s6_p": ["The final card: “My vision is one sentence: I go to work; you go home to dinner.” It adds that he has thought through the next thirty years for Li, while “next year's bill, he settles himself,” then shows the 2027 annual keynote title “AI Starts Collecting” and a tap-below CTA.",
              "So this is not an independent forecast but a <b>teaser for keynote ticket reservations</b>. Date, venue and price do not appear in the video."],
     "s7_title": "Video breakdown",
-    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「李尚龙的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
+    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「许龙焕的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
     "s7_ch_title": "Card timeline",
     "s8_title": "Sources & disclaimer",
-    "s8_p": ["Original: WeChat Channels <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 李尚龙 「未来人类会怎么样？」 · published 2026-11-27 15:51 · 112.47 s.",
+    "s8_p": ["Original: WeChat Channels <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 许龙焕 「未来人类会怎么样？」 · published 2026-11-27 15:51 · 112.47 s.",
              "File: 720×1280 · 24 fps · H.264/AAC · 4.78 MB. Resolution is from ffprobe; the public resolver's “1080p” label does not match it.",
              "Unofficial study teardown, not affiliated with the author or WeChat. Card text was transcribed from the frames; translations are this page's. The futurology and history in the video are rhetorical, not research.",
              "The four frames are quoted stills from the source; the mp4 is not hosted. Stills will be removed on a rights-holder request."],
     "tr_title": "Original cards (Chinese)", "tr_note": "The Chinese card text in order, transcribed from the frames. No ASR used.",
-    "footer_left": "Original: <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>WeChat Channels · 李尚龙 「未来人类会怎么样？」</a><br>Teardown: rea-video · compiled by dogebi",
+    "footer_left": "Original: <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>WeChat Channels · 许龙焕 「未来人类会怎么样？」</a><br>Teardown: rea-video · compiled by dogebi",
     "footer_right": "Card text and translations are from the frames and this page; not independently verified.<br>2026.12.17 · snapshot",
     "st3_heads": ["Domain", "Old purpose", "Today's name", "In the film"],
     "st3_rows": [["Hunting", "To stay alive", "Pastime (消遣)", "打猎 活命 → 消遣"], ["Riding", "To travel", "Equestrian sport (馬術)", "骑马 赶路 → 马术"], ["Farming", "To make a living", "Rural leisure (田園生活)", "种地 糊口 → 田园生活"], ["Going to work", "To earn money", "Hobby (愛好)", "上班 挣钱 → 爱好"]],
     "card_captions": {
-        "c10": "<b>0:25</b> The “10,000 years” card redrawn as SVG in the page's four languages. The top header keeps the original “李尚龙的AI”.",
+        "c10": "<b>0:25</b> The “10,000 years” card redrawn as SVG in the page's four languages. The top header keeps the original “许龙焕的AI”.",
         "c56": "<b>0:56</b> “2056 summer camp” card redrawn as SVG.",
         "c110": "<b>1:50</b> End card “2027: AI Starts Collecting” redrawn as SVG.",
     },
-    "gallery_caps": [("<b>0:02</b> Opening — “Hello, I am Li Shanglong's AI.”", "intro"), ("<b>0:48</b> “Work → hobby” table complete — “Next up: going to work.”", "table"), ("<b>0:56</b> 2056 summer camp card — “Experience 9 to 5.”", "2056"), ("<b>1:50</b> End card — 2027 annual keynote “AI Starts Collecting” CTA.", "2027")],
+    "gallery_caps": [("<b>0:02</b> Opening — “Hello, I am Xu Longhuan's AI.”", "intro"), ("<b>0:48</b> “Work → hobby” table complete — “Next up: going to work.”", "table"), ("<b>0:56</b> 2056 summer camp card — “Experience 9 to 5.”", "2056"), ("<b>1:50</b> End card — 2027 annual keynote “AI Starts Collecting” CTA.", "2027")],
     "fact_heads": ["Item", "In the film", "Check note"],
     "fact_rows": [["Darwin", "Never held a job; studied barnacles at home for 8 years", "Inherited wealth covered his costs; barnacle work is dated c. 1846–1854, about eight years. “Never worked a day” is rhetorical"], ["Eight Banners", "Court fed and housed them for 200+ years, producing bird-cage strollers", "A whole Qing-era institution and stipend system compressed into one sentence; varies by period and place"], ["10,000 years", "Humans worked straight since the first wheat was sown", "Riffs on the anthropological commonplace that wheat farming began about 10,000 years ago; “continuous work” is not a statistic"], ["2027 keynote", "AI Starts Collecting / tap below to reserve", "No date, venue, price or link shown in the video; only the reservation CTA"]],
 },
 "zh": {
-    "lang": "zh-CN", "title": "2027，AI开始收账 — 李尚龙的AI 视频拆解",
+    "lang": "zh-CN", "title": "2027，AI开始收账 — 许龙焕的AI 视频拆解",
     "desc": "微信视频号 112 秒动态字体短片《未来人类会怎么样？》拆解：10,000 年打工、2056 夏令营、2027 年度演讲预告。",
     "topbar": "视频拆解笔记 / 2026.12.17", "tocname": "目录",
-    "kicker": "微信视频号 · 李尚龙的AI · 1:52",
+    "kicker": "微信视频号 · 许龙焕的AI · 1:52",
     "h1": "2027，<br>AI 开始<br><em>收账</em>",
-    "lede": "112秒のモーショングラフィックス短片。「李尚龍のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は李尚龍の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
-    "meta": [("原视频", "微信视频号 · 李尚龙<br>《未来人类会怎么样？》"), ("发布", "2026-11-27 15:51 · 112.5 秒"), ("规格", "720×1280 24fps · H.264/AAC · 无字幕轨（画面文字就是文稿）"), ("性质", "年度演讲预热 · 动态字体文案（无人物出镜）")],
+    "lede": "112秒のモーショングラフィックス短片。「許龍煥のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は許龍煥の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
+    "meta": [("原视频", "微信视频号 · 许龙焕<br>《未来人类会怎么样？》"), ("发布", "2026-11-27 15:51 · 112.5 秒"), ("规格", "720×1280 24fps · H.264/AAC · 无字幕轨（画面文字就是文稿）"), ("性质", "年度演讲预热 · 动态字体文案（无人物出镜）")],
     "toc": ["一句话结论", "画面原文与翻译", "打工变爱好", "2056 夏令营", "两个样本", "结尾与 2027", "视频拆解", "来源与声明"],
     "kpis": [("1:52", "时长（112.5 秒）"), ("10,000 年", "“人类连续打工”的说法"), ("2056", "最贵夏令营的年份"), ("2027", "年度演讲《AI开始收账》")],
     "s1_title": "一句话结论",
-    "s1_p": ["短片是以“李尚龙的AI”口吻写的<b>动态字体文案</b>：李尚龙写年度演讲稿时留了一道题——“有了AI，人类往哪走”，又补了五个字“大胆点”，AI 以第一人称作答。没有人物出镜，黑金画面配衬线字卡 12 张，随音乐切换。",
+    "s1_p": ["短片是以“许龙焕的AI”口吻写的<b>动态字体文案</b>：许龙焕写年度演讲稿时留了一道题——“有了AI，人类往哪走”，又补了五个字“大胆点”，AI 以第一人称作答。没有人物出镜，黑金画面配衬线字卡 12 张，随音乐切换。",
                  "论证很简单：劳动一直是为了生存（打猎、骑马、种地），生存解决后就变成休闲；如今 AI 接手工作，人类要重新回答“下班以后干什么”。最后一张卡是 2027 年度演讲的预约入口。"],
     "s2_title": "画面字卡原文与翻译",
     "s2_p": "视频没有字幕轨，文稿全在画面排版里。下面按出现顺序照录中文原文，并附下方翻译；时间点为根据字卡切换估算的近似值。",
@@ -278,39 +278,39 @@ T = {
     "s6_p": ["最后一张字卡：“我的想象，就一句话：我上班，你回家吃饭。”随后说“三十年后的事，我替他想过。明年的账，他自己来算”，推出 2027 年度演讲《AI开始收账》与“点击下方·预约”的 CTA。",
              "所以这不是独立的未来预测，而是<b>为年度演讲预约导流的预热片</b>；时间、地点、票价在视频里都没有出现。"],
     "s7_title": "视频拆解",
-    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「李尚龙的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
+    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「许龙焕的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
     "s7_ch_title": "字卡时间线",
     "s8_title": "来源与声明",
-    "s8_p": ["原视频：微信视频号 <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 李尚龙《未来人类会怎么样？》· 2026-11-27 15:51 发布 · 112.47 秒。",
+    "s8_p": ["原视频：微信视频号 <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 许龙焕《未来人类会怎么样？》· 2026-11-27 15:51 发布 · 112.47 秒。",
              "文件：720×1280 · 24fps · H.264/AAC · 4.78MB。分辨率按 ffprobe 实测，公开解析器标的“1080p”与实测不符。",
              "本页为非官方学习拆解，与作者及微信无关。字卡原文逐帧照录，翻译为本页所做；片中的未来想象与历史叙述属修辞表达，不是研究资料。",
              "4 张画面为原视频截取的引用图，不在本站托管 mp4；权利人提出要求会立即移除。"],
     "tr_title": "原文 12 张字卡（中文）", "tr_note": "按顺序照录画面中的中文字卡原文，未使用语音识别。",
-    "footer_left": "原视频：<a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>微信视频号 · 李尚龙《未来人类会怎么样？》</a><br>拆解：rea-video · 整理：dogebi",
+    "footer_left": "原视频：<a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>微信视频号 · 许龙焕《未来人类会怎么样？》</a><br>拆解：rea-video · 整理：dogebi",
     "footer_right": "字卡原文与翻译来自画面与本站整理，未独立验证。<br>2026.12.17 · 快照",
     "st3_heads": ["领域", "以前为了", "现在叫", "画面原文"],
     "st3_rows": [["打猎", "活命", "消遣", "打猎 活命 → 消遣"], ["骑马", "赶路", "马术", "骑马 赶路 → 马术"], ["种地", "糊口", "田园生活", "种地 糊口 → 田园生活"], ["上班", "挣钱", "爱好", "上班 挣钱 → 爱好"]],
     "card_captions": {
-        "c10": "<b>0:25</b> 将“10,000 年”字卡按页面语言重绘的 SVG；页眉保留原片“李尚龙的AI”。",
+        "c10": "<b>0:25</b> 将“10,000 年”字卡按页面语言重绘的 SVG；页眉保留原片“许龙焕的AI”。",
         "c56": "<b>0:56</b> “2056 夏令营”字卡 SVG 重绘。",
         "c110": "<b>1:50</b> 片尾“2027，AI开始收账”字卡 SVG 重绘。",
     },
-    "gallery_caps": [("<b>0:02</b> 开场 —— “大家好，我是李尚龙的AI。”", "intro"), ("<b>0:48</b> “打工变爱好”表完成 —— “下一个，轮到上班。”", "table"), ("<b>0:56</b> 2056 夏令营字卡 —— “体验朝九晚五”。", "2056"), ("<b>1:50</b> 片尾 —— 2027 年度演讲《AI开始收账》预约 CTA。", "2027")],
+    "gallery_caps": [("<b>0:02</b> 开场 —— “大家好，我是许龙焕的AI。”", "intro"), ("<b>0:48</b> “打工变爱好”表完成 —— “下一个，轮到上班。”", "table"), ("<b>0:56</b> 2056 夏令营字卡 —— “体验朝九晚五”。", "2056"), ("<b>1:50</b> 片尾 —— 2027 年度演讲《AI开始收账》预约 CTA。", "2027")],
     "fact_heads": ["项目", "片中说法", "核对备注"],
     "fact_rows": [["达尔文", "一辈子没上过班，在家研究八年藤壶", "靠家产解决生计、专注研究；藤壶研究约 1846–1854 年，前后八年。“一辈子没工作”是修辞"], ["八旗子弟", "朝廷管吃管喝两百多年，养出一群提笼遛鸟的", "把清代八旗制度与国家供养压缩成一句，时代与地区差异很大"], ["10,000 年", "从种下第一粒麦子起，人类连续打工一万年", "借用“农业约起源一万年前”的常识做修辞；“连续打工”不是统计"], ["2027 演讲", "AI开始收账 / 点击下方预约", "片中未出现日期、地点、票价、链接，只有预约 CTA"]],
 },
 "ja": {
-    "lang": "ja", "title": "2027年、AIが請求を始める — 李尚龍のAI 動画分解",
+    "lang": "ja", "title": "2027年、AIが請求を始める — 許龍煥のAI 動画分解",
     "desc": "微信動画号の112秒モーショングラフィックス短片《未来人类会怎么样？》の分解：10,000年の労働、2056年のサマーキャンプ、2027年年次講演の予告。",
     "topbar": "動画分解ノート / 2026.12.17", "tocname": "目次",
-    "kicker": "WeChat動画号 · 李尚龙的AI · 1:52",
+    "kicker": "WeChat動画号 · 许龙焕的AI · 1:52",
     "h1": "2027年、<br>AIが<em>請求を始める</em>",
-    "lede": "112秒のモーショングラフィックス短片。「李尚龍のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は李尚龍の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
-    "meta": [("元動画", "WeChat動画号 · 李尚龙<br>「未来人类会怎么样？」"), ("公開", "2026-11-27 15:51 · 112.5秒"), ("仕様", "720×1280 24fps · H.264/AAC · 字幕トラックなし（画面の文字が台本）"), ("性格", "年次講演の予告 · モーショングラフィックス（人物は出演しない）")],
+    "lede": "112秒のモーショングラフィックス短片。「許龍煥のAI」の一人称の書き言葉で進みます。ナレーションはなく、BGM・効果音・画面の文字41行だけ。最初の麦を植えてから人類は10,000年働き続けた——「このシフト、私が引き受けます」。誰かを支配する気はなく「電気代だって皆さんに払ってもらう」と冗談を言い、2056年で最も高価なサマーキャンプは「9時〜5時の体験」になり、最後は許龍煥の2027年年次講演『AIが請求を始める』の予約CTAで締めます。",
+    "meta": [("元動画", "WeChat動画号 · 许龙焕<br>「未来人类会怎么样？」"), ("公開", "2026-11-27 15:51 · 112.5秒"), ("仕様", "720×1280 24fps · H.264/AAC · 字幕トラックなし（画面の文字が台本）"), ("性格", "年次講演の予告 · モーショングラフィックス（人物は出演しない）")],
     "toc": ["一行まとめ", "字カード原文と訳", "労働→趣味", "2056年サマーキャンプ", "二つの見本", "結末と2027", "動画分解", "出典・免責"],
     "kpis": [("1:52", "長さ（112.5秒）"), ("10,000年", "「人類が働き続けた」と言う期間"), ("2056", "最も高価なサマーキャンプの年"), ("2027", "年次講演『AIが請求を始める』")],
     "s1_title": "一行まとめ",
-    "s1_p": ["本作は「李尚龍のAI」の一人称による<b>モーショングラフィックスのコピー</b>です。李尚龍が年次講演の原稿を書きながら残した問い——「AIが生まれた今、人類はどこへ向かうのか」、さらに添えた五文字「大胆に」——にAIが答える構成。人物は登場せず、黒と金の画面にセリフ体の文字カードが12枚、音楽に合わせて切り替わります。",
+    "s1_p": ["本作は「許龍煥のAI」の一人称による<b>モーショングラフィックスのコピー</b>です。許龍煥が年次講演の原稿を書きながら残した問い——「AIが生まれた今、人類はどこへ向かうのか」、さらに添えた五文字「大胆に」——にAIが答える構成。人物は登場せず、黒と金の画面にセリフ体の文字カードが12枚、音楽に合わせて切り替わります。",
                  "主張は単純です。労働はもともと生存の手段であり（狩り・乗馬・農作業）、生存が満たされれば余暇になる。今度はAIが仕事を引き受け、人間は「退勤後に何をするか」で自分を定義し直す——という筋です。最後のカードは2027年年次講演の予約CTAです。"],
     "s2_title": "画面カードの原文と翻訳",
     "s2_p": "字幕トラックがないため、台本はすべて画面のタイポグラフィにあります。カードの順に中国語原文をそのまま起こし、下に訳を添えました。時刻はカード切り替えからの目安です。",
@@ -327,24 +327,24 @@ T = {
     "s6_p": ["最後のカードは「私の想像はひと言：私が出勤し、あなたは家に帰ってご飯を食べる」。続けて「30年後のことは私が彼に代わって考えた。来年の請求書は彼自身が計算する」とし、2027年年次講演『AIが請求を始める』と「下をタップして予約」のCTAを出します。",
              "つまりこれは独立した未来予測ではなく、<b>年次講演の予約へ送客するティーザー</b>です。日時・会場・料金は動画に示されません。"],
     "s7_title": "動画の分解",
-    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「李尚龙的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
+    "s7_p": "字幕トラックもナレーションもありません（rea-video 音声比率 0.0%）。音は BGM 191.4BPM（未確認、ライブラリ曲の可能性）と効果音22個だけ。台本は画面のタイポグラフィ41行です。背景はほぼ黒の #0e0d0a、強調は金 #e4b552、本文は生成り/グレーのセリフ体。上部に「许龙焕的AI」のヘッダー、細い金枠、星屑の粒子、タイプ風カーソルとフェードが繰り返されます。画面はほぼ静止のため rea-video は2ショット（平均56.2秒、ディゾルブ1回）しか切り出さず、ピクセル統計でコード/テンプレートレンダー100%・信頼度0.905（VLM未使用）と分類します。文字の入場は直接出現19・逐字出現15・スケールポップ3、テキスト出現に効果音4個が同期しています。",
     "s7_ch_title": "カード切り替えのタイムライン",
     "s8_title": "出典・免責",
-    "s8_p": ["元動画：WeChat動画号 <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 李尚龙「未来人类会怎么样？」· 2026-11-27 15:51 公開 · 112.47秒。",
+    "s8_p": ["元動画：WeChat動画号 <a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>https://weixin.qq.com/sph/AehVlQvuSQ</a> · 许龙焕「未来人类会怎么样？」· 2026-11-27 15:51 公開 · 112.47秒。",
              "ファイル：720×1280 · 24fps · H.264/AAC · 4.78MB。解像度は ffprobe 実測で、公開リゾルバの『1080p』ラベルとは異なります。",
              "本ページは非公式の学習用分解で、作者・WeChatとは無関係です。カード原文は画面から起こし、翻訳は本ページによるもの。動画の未来予想・歴史叙述は修辞であり、調査資料ではありません。",
              "4枚のフレームは元動画からの引用で、mp4は本サイトに置いていません。権利者の要請があればフレームを削除します。"],
     "tr_title": "原文カード12枚（中国語）", "tr_note": "画面に現れる中国語カードを順に起こした原文です。音声認識は使っていません。",
-    "footer_left": "元動画：<a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>WeChat動画号 · 李尚龙『未来人类会怎么样？』</a><br>分解：rea-video · 整理：dogebi",
+    "footer_left": "元動画：<a href='https://weixin.qq.com/sph/AehVlQvuSQ' target='_blank' rel='noopener'>WeChat動画号 · 许龙焕『未来人类会怎么样？』</a><br>分解：rea-video · 整理：dogebi",
     "footer_right": "カード原文と翻訳は画面および本ページによるもので、独自検証はしていません。<br>2026.12.17 · スナップショット",
     "st3_heads": ["領域", "以前の目的", "今の呼び名", "画面の原文"],
     "st3_rows": [["狩り", "生きるため", "余暇（消遣）", "打猎 活命 → 消遣"], ["乗馬", "移動のため", "馬術", "骑马 赶路 → 马术"], ["農作業", "食べるため", "田園生活", "种地 糊口 → 田园生活"], ["出勤", "お金を稼ぐため", "趣味（愛好）", "上班 挣钱 → 爱好"]],
     "card_captions": {
-        "c10": "<b>0:25</b> 「10,000年」カードをページの言語で描き直したSVG。上部ヘッダーは原文の「李尚龙的AI」を維持。",
+        "c10": "<b>0:25</b> 「10,000年」カードをページの言語で描き直したSVG。上部ヘッダーは原文の「许龙焕的AI」を維持。",
         "c56": "<b>0:56</b> 「2056 サマーキャンプ」カードのSVG再構成。",
         "c110": "<b>1:50</b> エンドカード「2027年、AIが請求を始める」のSVG再構成。",
     },
-    "gallery_caps": [("<b>0:02</b> 導入 —— 「こんにちは、私は李尚龍のAIです。」", "intro"), ("<b>0:48</b> 「労働→趣味」表の完成 —— 「次は出勤の番。」", "table"), ("<b>0:56</b> 2056年サマーキャンプ —— 「9時〜5時の体験」。", "2056"), ("<b>1:50</b> エンドカード —— 2027年年次講演『AIが請求を始める』CTA。", "2027")],
+    "gallery_caps": [("<b>0:02</b> 導入 —— 「こんにちは、私は許龍煥のAIです。」", "intro"), ("<b>0:48</b> 「労働→趣味」表の完成 —— 「次は出勤の番。」", "table"), ("<b>0:56</b> 2056年サマーキャンプ —— 「9時〜5時の体験」。", "2056"), ("<b>1:50</b> エンドカード —— 2027年年次講演『AIが請求を始める』CTA。", "2027")],
     "fact_heads": ["項目", "動画での表現", "確認メモ"],
     "fact_rows": [["ダーウィン", "一度も会社勤めをせず、家で8年間フジツボを研究", "遺産で生計をまかない研究に専念したケースに近い。フジツボ研究は1846–1854年ごろの約8年。「一生働かず」は修辞"], ["八旗の子弟", "朝廷が200年以上食べさせ、鳥籠を提げる連中を生んだ", "清代の八旗制度と国家の扶養を一文に圧縮。時代・地域差が大きい"], ["10,000年", "麦を植えてから人類は連続で働いてきた", "農業開始を約1万年前とする人類学の通説を借りた修辞。「連続労働」は統計ではない"], ["2027年講演", "AIが請求を始める／下をタップして予約", "日時・会場・料金・リンクは動画に登場せず、予約CTAのみ"]],
 },
@@ -366,7 +366,7 @@ def film_card_10000(code):
     s.append('<rect x="20" y="20" width="680" height="520" fill="none" stroke="#6b5a34" stroke-width="1.2"/>')
     s.append('<circle cx="300" cy="60" r="3" fill="#e4b552"/>')
     s.append('<line x1="180" y1="60" x2="290" y2="60" stroke="#8d7a4a" stroke-width="1"/><line x1="310" y1="60" x2="420" y2="60" stroke="#8d7a4a" stroke-width="1"/>')
-    s.append('<text x="355" y="65" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-size="15" letter-spacing="2" fill="#e4b552">李尚龙的AI</text>')
+    s.append('<text x="355" y="65" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-size="15" letter-spacing="2" fill="#e4b552">许龙焕的AI</text>')
     s.append(f'<text x="360" y="160" text-anchor="middle" font-family="system-ui,\'Noto Sans CJK KR\',\'Noto Sans CJK JP\',sans-serif" font-size="22" fill="#a39e94">{esc(c["c10_top"][0])}</text>')
     s.append(f'<text x="360" y="196" text-anchor="middle" font-family="system-ui,\'Noto Sans CJK KR\',\'Noto Sans CJK JP\',sans-serif" font-size="22" fill="#d8d3c7">{esc(c["c10_top"][1])}</text>')
     s.append('<text x="292" y="336" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-weight="700" font-size="124" letter-spacing="-3" fill="#e4b552">10,000</text>')
@@ -382,7 +382,7 @@ def film_card_2056(code):
     s = ['<svg viewBox="0 0 720 560" role="img" aria-label="2056 summer camp card" xmlns="http://www.w3.org/2000/svg">']
     s.append('<rect x="0" y="0" width="720" height="560" fill="#0e0d0a"/>')
     s.append('<rect x="20" y="20" width="680" height="520" fill="none" stroke="#6b5a34" stroke-width="1.2"/>')
-    s.append('<text x="355" y="64" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-size="15" letter-spacing="2" fill="#e4b552">李尚龙的AI</text>')
+    s.append('<text x="355" y="64" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-size="15" letter-spacing="2" fill="#e4b552">许龙焕的AI</text>')
     s.append('<text x="60" y="150" font-family="system-ui,sans-serif" font-size="18" letter-spacing="1" fill="#a39e94">' + esc(c["c56_tag"]) + '</text>')
     s.append('<text x="660" y="150" text-anchor="end" font-family="system-ui,sans-serif" font-size="16" fill="#e4b552">' + esc(c["c56_tag2"]) + '</text>')
     s.append(f'<text x="360" y="248" text-anchor="middle" font-family="Georgia,\'Batang\',\'Noto Serif CJK SC\',\'Noto Serif CJK JP\',serif" font-size="46" fill="#f0ece1">{esc(c["c56_main"])}</text>')
@@ -398,7 +398,7 @@ def film_card_110(code):
     s = ['<svg viewBox="0 0 720 660" role="img" aria-label="2027 end card" xmlns="http://www.w3.org/2000/svg">']
     s.append('<rect x="0" y="0" width="720" height="660" fill="#0e0d0a"/>')
     s.append('<rect x="20" y="20" width="680" height="620" fill="none" stroke="#6b5a34" stroke-width="1.2"/>')
-    s.append('<text x="355" y="62" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-size="15" letter-spacing="2" fill="#e4b552">李尚龙的AI</text>')
+    s.append('<text x="355" y="62" text-anchor="middle" font-family="Georgia,\'Noto Serif CJK SC\',serif" font-size="15" letter-spacing="2" fill="#e4b552">许龙焕的AI</text>')
     s.append(f'<text x="360" y="126" text-anchor="middle" font-family="system-ui,\'Malgun Gothic\',\'Noto Sans CJK JP\',sans-serif" font-size="19" fill="#a39e94">{esc(c["c110_top"][0])}</text>')
     s.append(f'<text x="360" y="156" text-anchor="middle" font-family="system-ui,\'Malgun Gothic\',\'Noto Sans CJK JP\',sans-serif" font-size="19" fill="#d8d3c7">{esc(c["c110_top"][1])}</text>')
     s.append('<line x1="120" y1="196" x2="270" y2="196" stroke="#6b5a34"/><line x1="450" y1="196" x2="600" y2="196" stroke="#6b5a34"/>')
