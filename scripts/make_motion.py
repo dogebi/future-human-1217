@@ -130,14 +130,14 @@ TEMPLATE = r"""<!doctype html>
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);overflow:hidden}
-#wrap{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+#wrap{position:fixed;inset:0;overflow:hidden;background:transparent}
 #wrap::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:
  radial-gradient(60% 55% at 50% 42%, rgba(228,181,82,.075), rgba(228,181,82,0) 72%),
  radial-gradient(42% 42% at 12% 86%, rgba(228,181,82,.04), rgba(228,181,82,0) 70%),
  radial-gradient(42% 42% at 88% 14%, rgba(228,181,82,.035), rgba(228,181,82,0) 70%)}
 body.capture #wrap::before{display:none}
 #stage{width:720px;height:1280px;position:absolute;left:50%;top:50%;background:transparent;overflow:hidden;transform-origin:center center;will-change:transform;z-index:1}
-body.capture #wrap{display:block;background:var(--bg)}
+body.capture #wrap{display:block;background:transparent}
 body.capture #stage{transform:none !important;position:absolute;left:0;top:0}
 #fx{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;background:var(--bg)}
 body.capture #fx{position:absolute;width:720px;height:1280px}
